@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0284C7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>📚 Family Study Hub — Celine &amp; Lucas 學習溫習主頁</title>
+  <title>Family Study Hub · 家庭學習中心</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,27 +14,29 @@
 
   <style>
     :root {
-      --bg-outer: #EBF5FF;
-      --bg-shell: #F6FAFF;
+      --bg-shell: #F5F9FF;
+      --surface: #FFFFFF;
       --ink-main: #0F294A;
       --ink-sub: #475569;
       --ink-muted: #64748B;
+      --border-soft: #DCE8F8;
 
-      /* Celine (MCSPS — Cinnamoroll Sky-Blue) */
-      --celine-bg: #E0F2FE;
-      --celine-tint: #F0F9FF;
-      --celine-border: #7DD3FC;
+      /* Celine (MCSPS — Cinnamoroll Pastel Sky-Blue) */
       --celine-primary: #0284C7;
+      --celine-soft: #E0F2FE;
+      --celine-tint: #F2F9FF;
+      --celine-border: #7DD3FC;
       --celine-accent: #38BDF8;
-      --celine-pink: #F472B6;
 
-      /* Lucas (APSKT — Spider-Man Red & Royal Blue) */
-      --lucas-bg: #FEE2E2;
-      --lucas-tint: #FFF5F5;
-      --lucas-border: #FCA5A5;
+      /* Lucas (APSKT — Spider-Man Red & Blue) */
       --lucas-primary: #DC2626;
-      --lucas-accent: #EF4444;
-      --lucas-blue: #1D4ED8;
+      --lucas-soft: #FEE2E2;
+      --lucas-tint: #FFF6F6;
+      --lucas-border: #FCA5A5;
+
+      /* Pin Star */
+      --gold-star: #F59E0B;
+      --gold-bg: #FEF3C7;
     }
 
     * {
@@ -46,7 +48,7 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #DBEAFE 0%, #EBF5FF 50%, #F8FAFC 100%);
+      background: linear-gradient(180deg, #DBEAFE 0%, #E8F2FC 55%, #F8FAFC 100%);
       font-family: 'Nunito', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink-main);
     }
@@ -62,7 +64,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       min-height: 100dvh;
       margin: 0 auto;
       background: var(--bg-shell);
@@ -72,7 +74,7 @@
       overflow-x: hidden;
     }
 
-    @media (min-width: 480px) {
+    @media (min-width: 500px) {
       body {
         padding: 16px 0;
       }
@@ -80,79 +82,266 @@
         min-height: calc(100dvh - 32px);
         border-radius: 30px;
         border: 2px solid #BAE6FD;
-        box-shadow: 0 16px 38px rgba(15, 41, 74, 0.12);
+        box-shadow: 0 18px 42px rgba(15, 41, 74, 0.12);
       }
     }
 
-    /* Top Header */
-    .top-header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 14px 16px;
-      border-bottom: 2px solid #E0F2FE;
+    /* =====================================================================
+       TOP EYE-CATCHING GROWTH MINDSET WISDOM BANNER
+       ===================================================================== */
+    .wisdom-banner-wrap {
+      padding: 12px 14px 4px;
+      background: linear-gradient(180deg, #EFF8FF 0%, rgba(255, 255, 255, 0.96) 100%);
+    }
+
+    .wisdom-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 13px 14px 11px;
+      background: linear-gradient(135deg, #FEF9C3 0%, #FFFBEB 42%, #E0F2FE 100%);
+      border: 2px solid #FCD34D;
+      box-shadow:
+        0 6px 18px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .wisdom-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Subtle Shimmer Glow Sweep */
+    .wisdom-card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(18deg);
+      animation: wisdomShimmer 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes wisdomShimmer {
+      0%, 55% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .wisdom-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
     }
 
-    .hub-brand {
+    .wisdom-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #92400E;
+      background: rgba(254, 243, 199, 0.95);
+      border: 1px solid #FBBF24;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+    }
+
+    .wisdom-swap-btn {
+      border: 1.5px solid #F59E0B;
+      background: #FFFFFF;
+      color: #B45309;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.16);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .wisdom-swap-btn:active {
+      transform: scale(0.92);
+      background: #FEF3C7;
+    }
+
+    .wisdom-main-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 11px;
+      margin-top: 9px;
+      position: relative;
+      z-index: 2;
     }
 
-    .hub-logo {
-      width: 42px;
-      height: 42px;
+    .wisdom-trophy-badge {
+      width: 44px;
+      height: 44px;
       border-radius: 15px;
-      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 55%, #EF4444 100%);
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+      font-size: 22px;
       flex-shrink: 0;
+      animation: floatBadge 2.8s ease-in-out infinite;
     }
 
-    .hub-title {
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-3deg); }
+    }
+
+    .wisdom-quote-text {
       margin: 0;
-      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F294A;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: quotePop 0.24s ease-out;
+    }
+
+    @keyframes quotePop {
+      0% { opacity: 0.35; transform: translateY(3px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wisdom-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+
+    .wisdom-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wisdom-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #FDE68A;
+      border: 1px solid #F59E0B;
+      transition: all 0.2s ease;
+    }
+
+    .wisdom-dot.active {
+      width: 18px;
+      background: #F59E0B;
+    }
+
+    .wisdom-counter {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    /* =====================================================================
+       STICKY TOP HEADER & CONTROLS
+       ===================================================================== */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 10px 14px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.05);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 50%, #DC2626 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 9px rgba(2, 132, 199, 0.22);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink-main);
-      line-height: 1.15;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .hub-sub {
-      margin: 2px 0 0;
-      font-size: 11.5px;
+    .brand-meta {
+      margin: 1px 0 0;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--ink-sub);
+      color: var(--ink-muted);
     }
 
     .refresh-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      border: 2px solid #BAE6FD;
-      background: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid #BAE6FD;
+      background: #F0F9FF;
       color: var(--celine-primary);
-      font-size: 17px;
+      font-size: 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.1);
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .refresh-btn:active {
       transform: scale(0.92);
-      background: #F0F9FF;
+      background: #E0F2FE;
     }
     .refresh-btn.spinning span {
       display: inline-block;
@@ -162,260 +351,310 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Main Container */
-    .main-stack {
-      flex: 1;
-      padding: 14px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* Keyword Search Box */
+    .search-wrap {
+      position: relative;
     }
-
-    /* Child Section Card */
-    .child-section {
+    .search-input {
+      width: 100%;
+      padding: 8.5px 34px 8.5px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-main);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .search-input:focus {
       background: #FFFFFF;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
-      display: flex;
-      flex-direction: column;
+      border-color: var(--celine-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
-
-    .child-section.theme-celine {
-      border: 2.5px solid var(--celine-border);
-    }
-    .child-section.theme-lucas {
-      border: 2.5px solid var(--lucas-border);
-    }
-
-    /* Section Hero Banner */
-    .section-banner {
-      padding: 14px 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .theme-celine .section-banner {
-      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
-      border-bottom: 2px solid #BAE6FD;
-    }
-    .theme-lucas .section-banner {
-      background: linear-gradient(135deg, #FEE2E2 0%, #EFF6FF 100%);
-      border-bottom: 2px solid #FECACA;
-    }
-
-    .banner-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .mascot-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      background: #FFFFFF;
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: #E2E8F0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(15, 41, 74, 0.08);
-    }
-    .theme-celine .mascot-badge {
-      border: 2px solid var(--celine-accent);
-    }
-    .theme-lucas .mascot-badge {
-      border: 2px solid var(--lucas-accent);
     }
 
-    .banner-info {
-      flex: 1;
-      min-width: 0;
+    /* Child Switcher Segmented Tabs */
+    .child-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 14px;
     }
 
-    .child-name {
-      margin: 0;
-      font-family: 'Fredoka', 'Nunito', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-    .theme-celine .child-name {
-      color: #0369A1;
-    }
-    .theme-lucas .child-name {
-      color: #B91C1C;
-    }
-
-    .school-name {
-      margin: 2px 0 0;
-      font-size: 12px;
+    .child-tab {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--ink-sub);
-      line-height: 1.3;
-    }
-
-    .banner-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .root-url-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--ink-sub);
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
     }
-    .theme-celine .root-url-pill {
-      border: 1px solid #BAE6FD;
+    .child-tab.active-all {
+      background: #FFFFFF;
+      color: var(--ink-main);
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.09);
     }
-    .theme-lucas .root-url-pill {
-      border: 1px solid #FECACA;
+    .child-tab.active-celine {
+      background: var(--celine-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 7px rgba(2, 132, 199, 0.28);
+    }
+    .child-tab.active-lucas {
+      background: var(--lucas-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 7px rgba(220, 38, 38, 0.28);
     }
 
-    .root-open-btn {
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 7px 12px;
-      border-radius: 12px;
-      color: #FFFFFF;
+    .tab-icon-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      transition: transform 0.12s ease;
-    }
-    .root-open-btn:active {
-      transform: scale(0.95);
-    }
-    .theme-celine .root-open-btn {
-      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%);
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
-    }
-    .theme-lucas .root-open-btn {
-      background: linear-gradient(135deg, #DC2626 0%, #1D4ED8 100%);
-      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 1px 4px;
+      box-shadow: 0 1px 3px rgba(15, 41, 74, 0.12);
     }
 
-    /* Section Body (Discovered Apps List) */
-    .section-body {
-      padding: 12px 12px 14px;
+    /* Main Content Stack */
+    .main-content {
+      flex: 1;
+      padding: 12px 13px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 14px;
     }
 
-    .sub-header-row {
+    /* Student Section Card */
+    .student-section {
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(15, 41, 74, 0.05);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-muted);
-      padding: 0 2px;
+      flex-direction: column;
+    }
+    .student-section.theme-celine {
+      border: 2px solid var(--celine-border);
+    }
+    .student-section.theme-lucas {
+      border: 2px solid var(--lucas-border);
     }
 
-    .status-tag {
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .status-live {
-      background: #DCFCE7;
-      color: #15803D;
-    }
-    .status-cache {
-      background: #FEF3C7;
-      color: #B45309;
-    }
-    .status-loading {
-      background: #F1F5F9;
-      color: #475569;
-    }
-
-    /* Individual Webapp Link Row */
-    .webapp-item {
-      text-decoration: none;
+    .section-header {
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: #FFFFFF;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .webapp-item:active {
-      transform: scale(0.98);
+    .theme-celine .section-header {
+      background: linear-gradient(135deg, var(--celine-soft) 0%, #F0F9FF 100%);
+      border-bottom: 1.5px solid #BAE6FD;
     }
-
-    .theme-celine .webapp-item {
-      border: 1.5px solid #BAE6FD;
-      background: #F8FCFF;
-    }
-    .theme-celine .webapp-item:hover {
-      background: #E0F2FE;
+    .theme-lucas .section-header {
+      background: linear-gradient(135deg, var(--lucas-soft) 0%, #EFF6FF 100%);
+      border-bottom: 1.5px solid #FECACA;
     }
 
-    .theme-lucas .webapp-item {
-      border: 1.5px solid #FECACA;
-      background: #FFF9F9;
-    }
-    .theme-lucas .webapp-item:hover {
-      background: #FEE2E2;
-    }
-
-    .webapp-left {
+    .section-identity {
       display: flex;
       align-items: center;
       gap: 9px;
       min-width: 0;
-      flex: 1;
     }
 
-    .webapp-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+    .mascot-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       flex-shrink: 0;
-      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.07);
     }
-    .theme-celine .webapp-icon {
+    .theme-celine .mascot-avatar {
+      border: 1.5px solid var(--celine-accent);
+    }
+    .theme-lucas .mascot-avatar {
+      border: 1.5px solid var(--lucas-primary);
+    }
+
+    .student-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .theme-celine .student-title {
+      color: #0369A1;
+    }
+    .theme-lucas .student-title {
+      color: #B91C1C;
+    }
+
+    .school-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+
+    .count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .theme-celine .count-pill {
+      background: #FFFFFF;
+      color: var(--celine-primary);
+      border: 1.5px solid #7DD3FC;
+    }
+    .theme-lucas .count-pill {
+      background: #FFFFFF;
+      color: var(--lucas-primary);
+      border: 1.5px solid #FCA5A5;
+    }
+
+    /* App Cards List */
+    .cards-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      border-radius: 15px;
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .app-card:active {
+      transform: scale(0.985);
+    }
+
+    .theme-celine .app-card {
+      border: 1.5px solid #BAE6FD;
+      background: var(--celine-tint);
+    }
+    .theme-lucas .app-card {
+      border: 1.5px solid #FECACA;
+      background: var(--lucas-tint);
+    }
+
+    .app-card.is-pinned {
+      border-color: var(--gold-star);
+      background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 45%);
+    }
+
+    /* Direct App Launch Link */
+    .card-launch-link {
+      flex: 1;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      padding: 10px 8px 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .theme-celine .app-avatar {
       border: 1.5px solid #BAE6FD;
     }
-    .theme-lucas .webapp-icon {
+    .theme-lucas .app-avatar {
       border: 1.5px solid #FECACA;
     }
 
-    .webapp-text {
-      min-width: 0;
+    .card-info {
       flex: 1;
+      min-width: 0;
     }
 
-    .webapp-title-row {
+    .meta-badges {
       display: flex;
       align-items: center;
       gap: 5px;
       flex-wrap: wrap;
+      margin-bottom: 3px;
     }
 
-    .webapp-title {
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+    .badge-ver {
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
+    .badge-date {
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .badge-folder {
+      background: #E2E8F0;
+      color: #475569;
+    }
+
+    .app-title {
+      margin: 0;
       font-size: 13.5px;
       font-weight: 900;
       color: var(--ink-main);
@@ -423,23 +662,7 @@
       word-break: break-word;
     }
 
-    .ver-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-    .theme-celine .ver-badge {
-      background: #FCE7F3;
-      color: #BE185D;
-    }
-    .theme-lucas .ver-badge {
-      background: #DBEAFE;
-      color: #1D4ED8;
-    }
-
-    .webapp-filename {
+    .app-filename {
       margin-top: 2px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 10px;
@@ -449,35 +672,96 @@
       text-overflow: ellipsis;
     }
 
-    .webapp-go {
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 6px 10px;
-      border-radius: 10px;
-      color: #FFFFFF;
+    /* Right Controls: Pin Star + Launch Chip */
+    .card-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-right: 9px;
       flex-shrink: 0;
     }
-    .theme-celine .webapp-go {
-      background: #0284C7;
+
+    .pin-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
     }
-    .theme-lucas .webapp-go {
-      background: #DC2626;
+    .pin-btn.pinned {
+      background: var(--gold-bg);
+      border-color: var(--gold-star);
+    }
+    .pin-btn:active {
+      transform: scale(0.88);
     }
 
-    /* Strict Empty State */
-    .empty-state {
-      padding: 18px 12px;
-      border-radius: 16px;
+    .go-chip {
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 7px 9px;
+      border-radius: 10px;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-celine .go-chip {
+      background: var(--celine-primary);
+    }
+    .theme-lucas .go-chip {
+      background: var(--lucas-primary);
+    }
+
+    /* Collapsible "Show all X apps" Toggle */
+    .expand-toggle-btn {
+      width: 100%;
+      margin-top: 2px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .expand-toggle-btn:active {
+      transform: scale(0.98);
+    }
+    .theme-celine .expand-toggle-btn {
+      background: #E0F2FE;
+      border: 1.5px solid #7DD3FC;
+      color: #0369A1;
+    }
+    .theme-lucas .expand-toggle-btn {
+      background: #FEE2E2;
+      border: 1.5px solid #FCA5A5;
+      color: #B91C1C;
+    }
+
+    /* Empty / Loading State */
+    .empty-box {
+      padding: 20px 12px;
+      border-radius: 14px;
       border: 1.5px dashed #CBD5E1;
       background: #F8FAFC;
       text-align: center;
     }
-    .empty-state-title {
+    .empty-title {
       font-size: 13.5px;
       font-weight: 900;
       color: var(--ink-sub);
     }
-    .empty-state-sub {
+    .empty-sub {
       margin-top: 3px;
       font-size: 11px;
       font-weight: 700;
@@ -486,7 +770,7 @@
 
     /* Footer */
     .hub-footer {
-      padding: 6px 16px 18px;
+      padding: 4px 14px 18px;
       text-align: center;
       font-size: 11px;
       font-weight: 700;
@@ -500,14 +784,14 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 41, 74, 0.94);
+      background: rgba(15, 41, 74, 0.95);
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 800;
       padding: 8px 16px;
       border-radius: 999px;
       box-shadow: 0 8px 20px rgba(15, 41, 74, 0.25);
-      z-index: 50;
+      z-index: 60;
       white-space: nowrap;
       pointer-events: none;
     }
@@ -522,34 +806,52 @@
   <script>
     /**
      * =========================================================================
-     * Unified Family Study Hub — Celine (MCSPS) & Lucas (APSKT)
-     * Zero sample/placeholder apps: strictly scans live GitHub repositories
-     * (`icaruschung/mcsps` and `icaruschung/apskt`) and caches only real files.
+     * Family Study Hub · 家庭學習中心
+     * Root Homepage: https://icaruschung.github.io/
+     * Features:
+     *   - Top Growth Mindset Wisdom Banner with random initial selection & non-repeating shuffle
+     *   - Live GitHub API auto-discovery for:
+     *       1) Celine · 熙姸 (icaruschung/mcsps -> https://icaruschung.github.io/mcsps/<path>)
+     *       2) Lucas  · 熙雋 (icaruschung/apskt -> https://icaruschung.github.io/apskt/<path>)
+     *   - Zero sample apps, no subject classification, no subfolder root buttons
      * =========================================================================
      */
+
+    const WISDOM_MESSAGES = [
+      { text: 'Work Hard, Play Hard', badge: '🏆' },
+      { text: '過程比結果重要', badge: '🌱' },
+      { text: '唔識?要試,要問', badge: '💡' },
+      { text: '態度好比結果重要', badge: '⭐' }
+    ];
 
     const REPOS = [
       {
         id: 'celine',
         owner: 'icaruschung',
         repo: 'mcsps',
-        rootUrl: 'https://icaruschung.github.io/mcsps/',
+        baseUrl: 'https://icaruschung.github.io/mcsps/',
         themeClass: 'theme-celine',
-        childTitle: 'Celine · 熙姸學習天地',
-        schoolSubtitle: 'MCSPS 瑪利諾修院學校小學部',
-        cacheKey: 'family_hub_real_cache_mcsps_v1'
+        childTitle: 'Celine · 熙姸',
+        schoolBadge: 'MCSPS 瑪利諾修院學校小學部',
+        cacheKey: 'fsh_real_files_mcsps_v5'
       },
       {
         id: 'lucas',
         owner: 'icaruschung',
         repo: 'apskt',
-        rootUrl: 'https://icaruschung.github.io/apskt/',
+        baseUrl: 'https://icaruschung.github.io/apskt/',
         themeClass: 'theme-lucas',
-        childTitle: 'Lucas · 蜘蛛俠學習基地',
-        schoolSubtitle: 'APSKT 九龍塘宣道小學',
-        cacheKey: 'family_hub_real_cache_apskt_v1'
+        childTitle: 'Lucas · 熙雋',
+        schoolBadge: 'APSKT 九龍塘宣道小學',
+        cacheKey: 'fsh_real_files_apskt_v5'
       }
     ];
+
+    const STORAGE_KEYS = {
+      PINNED: 'fsh_pinned_app_ids_v5'
+    };
+
+    const COLLAPSE_THRESHOLD = 4;
 
     function safeGetJSON(key, fallback) {
       try {
@@ -560,27 +862,44 @@
       }
     }
 
-    function safeSetJSON(key, value) {
+    function safeSetJSON(key, val) {
       try {
-        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(key, JSON.stringify(val));
       } catch (e) {}
     }
 
+    function getRandomWisdomIndex(excludeIndex = -1) {
+      if (WISDOM_MESSAGES.length <= 1) return 0;
+      let idx = Math.floor(Math.random() * WISDOM_MESSAGES.length);
+      while (idx === excludeIndex) {
+        idx = Math.floor(Math.random() * WISDOM_MESSAGES.length);
+      }
+      return idx;
+    }
+
     const state = {
+      wisdomIndex: getRandomWisdomIndex(-1),
+      activeChild: 'all',        // 'all' | 'celine' | 'lucas'
+      searchQuery: '',
       isRefreshing: false,
       lastSynced: '',
-      toastMsg: '',
+      expandedSections: {
+        celine: false,
+        lucas: false
+      },
+      pinnedSet: new Set(safeGetJSON(STORAGE_KEYS.PINNED, [])),
       repoStates: {
         celine: { files: [], status: 'loading' }, // 'loading' | 'live' | 'cache' | 'empty'
         lucas: { files: [], status: 'loading' }
-      }
+      },
+      toastMsg: ''
     };
 
     let toastTimer = null;
 
-    function showToast(msg, duration = 2000) {
+    function showToast(msg, duration = 1900) {
       state.toastMsg = msg;
-      const el = document.getElementById('hub-toast');
+      const el = document.getElementById('fsh-toast');
       if (el) {
         el.textContent = msg;
         el.classList.remove('hidden');
@@ -588,13 +907,56 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         state.toastMsg = '';
-        const t = document.getElementById('hub-toast');
+        const t = document.getElementById('fsh-toast');
         if (t) t.classList.add('hidden');
       }, duration);
     }
 
     // -------------------------------------------------------------------------
-    // 1. FILENAME FORMATTER & VALIDATOR
+    // 1. CUSTOM INLINE CHARACTER SVGS (CINNAMOROLL FOR CELINE, SPIDER-MAN FOR LUCAS)
+    // -------------------------------------------------------------------------
+    function renderCinnamorollSvg(width = 34, height = 26) {
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Long Floppy Puppy Ears -->
+          <path d="M28 35C14 31 3 36 2 47C1 55 12 58 23 51C27 48 29 41 30 37" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 35C82 31 93 36 94 47C95 55 84 58 73 51C69 48 67 41 66 37" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Chubby White Puppy Head -->
+          <ellipse cx="48" cy="38" rx="22" ry="18.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6"/>
+          <!-- Bright Sky-Blue Eyes with Catchlights -->
+          <ellipse cx="39.5" cy="37.5" rx="2.9" ry="3.8" fill="#0284C7"/>
+          <circle cx="38.6" cy="36.2" r="1.05" fill="#FFFFFF"/>
+          <ellipse cx="56.5" cy="37.5" rx="2.9" ry="3.8" fill="#0284C7"/>
+          <circle cx="55.6" cy="36.2" r="1.05" fill="#FFFFFF"/>
+          <!-- Pink Rosy Cheeks -->
+          <ellipse cx="33.5" cy="43.5" rx="4.2" ry="2.5" fill="#FF85B3" fill-opacity="0.85"/>
+          <ellipse cx="62.5" cy="43.5" rx="4.2" ry="2.5" fill="#FF85B3" fill-opacity="0.85"/>
+          <!-- Gentle W Smile -->
+          <path d="M43.5 42.5C45 45 46.8 45 48 42.5C49.2 45 51 45 52.5 42.5" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function renderSpiderManSvg(width = 28, height = 28) {
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 7C18.5 7 10 17.5 10 31.5C10 46 20 57 32 57C44 57 54 46 54 31.5C54 17.5 45.5 7 32 7Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
+          <path d="M32 7V57M10 31.5H54M16 15L48 48M48 15L16 48" stroke="#7F1D1D" stroke-width="1.5" stroke-opacity="0.55"/>
+          <path d="M15 26C19.5 25 25.5 28.5 28.5 34.5C24.5 38 17.5 37.5 14.5 32.5C13.8 30 14 27.5 15 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M49 26C44.5 25 38.5 28.5 35.5 34.5C39.5 38 46.5 37.5 49.5 32.5C50.2 30 50 27.5 49 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function renderChildAvatarSvg(repoId, size = 'card') {
+      if (repoId === 'celine') {
+        return size === 'header' ? renderCinnamorollSvg(36, 28) : renderCinnamorollSvg(32, 24);
+      }
+      return size === 'header' ? renderSpiderManSvg(30, 30) : renderSpiderManSvg(26, 26);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. FILE METADATA PARSING & SMART SORTING (NO SUBJECT CLASSIFICATION)
     // -------------------------------------------------------------------------
     function isValidAppHtml(path) {
       if (!path || typeof path !== 'string') return false;
@@ -604,51 +966,71 @@
       return true;
     }
 
-    function formatWebappItem(repoCfg, filePath) {
+    function parseAppMetadata(repoCfg, filePath) {
       const cleanPath = String(filePath || '').replace(/^\/+/, '');
       const fileName = cleanPath.split('/').pop();
-      const lower = cleanPath.toLowerCase();
+      const folderPath = cleanPath.includes('/')
+        ? cleanPath.substring(0, cleanPath.lastIndexOf('/'))
+        : '';
+      const appId = `${repoCfg.id}:${cleanPath}`;
 
-      // Extract version badge if present (e.g., v16, v2.1)
-      const verMatch = fileName.match(/[_-](v\d+(?:\.\d+)?)/i);
-      const version = verMatch ? verMatch[1].toLowerCase() : '';
+      // Extract optional version tag (e.g., v16, v2.1)
+      const verMatch = fileName.match(/(?:^|[_-])(v\d+(?:\.\d+)?)(?:[_.-]|$)/i);
+      const versionLabel = verMatch ? verMatch[1].toLowerCase() : '';
+      const versionNum = verMatch ? parseFloat(verMatch[1].replace(/^v/i, '')) : 0;
 
-      // Subject icon inference
-      let icon = repoCfg.id === 'celine' ? '🎀' : '🕷️';
-      if (lower.includes('chi') || lower.includes('p3c') || lower.includes('p1c') || lower.includes('edb') || lower.includes('boat') || lower.includes('sprint') || lower.includes('默')) {
-        icon = '🈶';
-      } else if (lower.includes('eng') || lower.includes('p3e') || lower.includes('p1e') || lower.includes('spell') || lower.includes('vocab')) {
-        icon = '🔤';
-      } else if (lower.includes('gs') || lower.includes('sci') || lower.includes('general')) {
-        icon = '🌏';
-      } else if (lower.includes('math')) {
-        icon = '🔢';
-      }
+      // Extract optional date tag (e.g., 20261202 or 2026-12-02)
+      const dateMatch = fileName.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})/);
+      const dateLabel = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : '';
+      const dateNum = dateMatch ? parseInt(`${dateMatch[1]}${dateMatch[2]}${dateMatch[3]}`, 10) : 0;
 
+      // Clean human-readable title
       const displayTitle = fileName
         .replace(/\.html$/i, '')
         .replace(/[_-]+/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 
+      // Direct individual .html file URL
       const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
-      const href = `${repoCfg.rootUrl}${encodedPath}`;
+      const launchUrl = `${repoCfg.baseUrl}${encodedPath}`;
 
       return {
+        appId,
+        repoId: repoCfg.id,
         path: cleanPath,
         fileName,
+        folderPath,
         displayTitle,
-        version,
-        icon,
-        href
+        versionLabel,
+        versionNum,
+        dateLabel,
+        dateNum,
+        launchUrl
       };
     }
 
+    function compareApps(a, b) {
+      // 1. Pinned / Starred apps always first
+      const aPin = state.pinnedSet.has(a.appId) ? 1 : 0;
+      const bPin = state.pinnedSet.has(b.appId) ? 1 : 0;
+      if (aPin !== bPin) return bPin - aPin;
+
+      // 2. Newest date inferred from filename (YYYYMMDD)
+      if (a.dateNum !== b.dateNum) return b.dateNum - a.dateNum;
+
+      // 3. Highest version inferred from filename (v16 > v15)
+      if (a.versionNum !== b.versionNum) return b.versionNum - a.versionNum;
+
+      // 4. Natural descending filename fallback
+      return b.fileName.localeCompare(a.fileName, undefined, { numeric: true, sensitivity: 'base' });
+    }
+
     // -------------------------------------------------------------------------
-    // 2. GITHUB REPOSITORY DISCOVERY (TREES API + CONTENTS API FALLBACK)
+    // 3. LIVE GITHUB API DISCOVERY (ZERO SAMPLE APPS)
     // -------------------------------------------------------------------------
     async function fetchRepoHtmlPaths(owner, repo) {
-      // Primary: Git Trees API (recursive=1 discovers root + subfolder .html apps)
+      // Primary: Git Trees API recursive=1 on main, then master
       const branches = ['main', 'master'];
       for (const branch of branches) {
         try {
@@ -664,11 +1046,11 @@
               .map(node => node.path);
           }
         } catch (e) {
-          // Try next branch or fallback
+          // Try next branch
         }
       }
 
-      // Fallback: Contents API for root directory
+      // Fallback: Contents API for root folder
       const contentsUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
       const cRes = await fetch(contentsUrl, {
         headers: { 'Accept': 'application/vnd.github+json' }
@@ -683,12 +1065,12 @@
         .map(item => item.path || item.name);
     }
 
-    async function scanSingleRepo(repoCfg, manualRefresh) {
+    async function scanRepo(repoCfg, manualRefresh) {
       // Hydrate real offline cache first if available
       const cached = safeGetJSON(repoCfg.cacheKey, null);
       if (cached && cached.repo === `${repoCfg.owner}/${repoCfg.repo}` && Array.isArray(cached.paths) && cached.paths.length > 0) {
         state.repoStates[repoCfg.id] = {
-          files: cached.paths.map(p => formatWebappItem(repoCfg, p)),
+          files: cached.paths.map(p => parseAppMetadata(repoCfg, p)),
           status: 'cache'
         };
         if (!manualRefresh) render();
@@ -696,21 +1078,20 @@
 
       try {
         const rawPaths = await fetchRepoHtmlPaths(repoCfg.owner, repoCfg.repo);
-        const uniquePaths = Array.from(new Set(rawPaths.filter(isValidAppHtml)))
-          .sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' }));
+        const uniquePaths = Array.from(new Set(rawPaths.filter(isValidAppHtml)));
 
-        // Save ONLY real discovered file paths in localStorage
+        // Save ONLY real discovered file paths
         safeSetJSON(repoCfg.cacheKey, {
           repo: `${repoCfg.owner}/${repoCfg.repo}`,
           paths: uniquePaths
         });
 
         state.repoStates[repoCfg.id] = {
-          files: uniquePaths.map(p => formatWebappItem(repoCfg, p)),
+          files: uniquePaths.map(p => parseAppMetadata(repoCfg, p)),
           status: uniquePaths.length > 0 ? 'live' : 'empty'
         };
       } catch (err) {
-        // Never fall back to fake sample apps; preserve real cache if present, else empty
+        // Keep real cache if present; never invent sample apps
         const existing = state.repoStates[repoCfg.id].files;
         if (existing.length > 0) {
           state.repoStates[repoCfg.id].status = 'cache';
@@ -727,7 +1108,7 @@
       state.isRefreshing = true;
       render();
 
-      await Promise.all(REPOS.map(cfg => scanSingleRepo(cfg, manualRefresh)));
+      await Promise.all(REPOS.map(cfg => scanRepo(cfg, manualRefresh)));
 
       state.lastSynced = new Date().toLocaleTimeString('zh-HK', {
         hour: '2-digit',
@@ -739,124 +1120,188 @@
       if (manualRefresh) {
         const cCount = state.repoStates.celine.files.length;
         const lCount = state.repoStates.lucas.files.length;
-        showToast(`✅ 同步完成！Celine (${cCount}) · Lucas (${lCount})`);
+        showToast(`✅ 已同步：Celine (${cCount}) · Lucas (${lCount})`);
       }
     }
 
     // -------------------------------------------------------------------------
-    // 3. CUSTOM INLINE SVGS (CINNAMOROLL & SPIDER-MAN)
+    // 4. FILTERING & SORTING HELPERS
     // -------------------------------------------------------------------------
-    function renderCinnamorollSvg() {
+    function getFilteredAppsForRepo(repoId) {
+      const allFiles = state.repoStates[repoId].files || [];
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return allFiles
+        .filter(app => {
+          if (!q) return true;
+          return (
+            app.displayTitle.toLowerCase().includes(q) ||
+            app.fileName.toLowerCase().includes(q) ||
+            app.dateLabel.includes(q) ||
+            app.versionLabel.includes(q)
+          );
+        })
+        .sort(compareApps);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. RENDER COMPONENTS
+    // -------------------------------------------------------------------------
+    function renderWisdomBanner() {
+      const current = WISDOM_MESSAGES[state.wisdomIndex] || WISDOM_MESSAGES[0];
+      const dotsHtml = WISDOM_MESSAGES.map((_, idx) =>
+        `<span class="wisdom-dot ${idx === state.wisdomIndex ? 'active' : ''}"></span>`
+      ).join('');
+
       return `
-        <svg width="42" height="34" viewBox="0 0 96 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M28 36C14 33 3 38 2 48C1 56 12 58 23 51C27 48 29 42 30 38" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M68 36C82 33 93 38 94 48C95 56 84 58 73 51C69 48 67 42 66 38" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>
-          <ellipse cx="48" cy="40" rx="21" ry="17.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2"/>
-          <path d="M61 18L54 23.5L61 28L63.5 22.5L61 18Z" fill="#F472B6" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M69 19L63.5 22.5L67 28L72.5 24.5L69 19Z" fill="#F472B6" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="64" cy="23" r="2.6" fill="#0284C7"/>
-          <ellipse cx="40.5" cy="40" rx="2.6" ry="3.5" fill="#0284C7"/>
-          <ellipse cx="55.5" cy="40" rx="2.6" ry="3.5" fill="#0284C7"/>
-          <ellipse cx="34.5" cy="45.5" rx="3.8" ry="2.2" fill="#F472B6" fill-opacity="0.75"/>
-          <ellipse cx="61.5" cy="45.5" rx="3.8" ry="2.2" fill="#F472B6" fill-opacity="0.75"/>
-          <path d="M44 44.5C45.2 46.5 46.8 46.5 48 44.5C49.2 46.5 50.8 46.5 52 44.5" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+        <section class="wisdom-banner-wrap" aria-label="每日成長金句">
+          <div class="wisdom-card" data-action="next-wisdom" role="button" tabindex="0" title="點擊切換下一句金句">
+            <div class="wisdom-top-row">
+              <span class="wisdom-tag">
+                <span>🌟</span>
+                <span>TODAY'S MOTTO · 每日金句</span>
+              </span>
+              <button
+                type="button"
+                class="wisdom-swap-btn"
+                data-action="next-wisdom"
+                aria-label="換一句金句"
+              >
+                <span>✨ 換一句</span>
+              </button>
+            </div>
+
+            <div class="wisdom-main-row">
+              <div class="wisdom-trophy-badge" aria-hidden="true">${current.badge}</div>
+              <p class="wisdom-quote-text">${current.text}</p>
+            </div>
+
+            <div class="wisdom-bottom-row">
+              <div class="wisdom-dots" aria-hidden="true">${dotsHtml}</div>
+              <span class="wisdom-counter">${state.wisdomIndex + 1} / ${WISDOM_MESSAGES.length}</span>
+            </div>
+          </div>
+        </section>
       `;
     }
 
-    function renderSpiderManSvg() {
+    function renderAppCard(app) {
+      const isPinned = state.pinnedSet.has(app.appId);
+      const hasMetaBadges = Boolean(app.versionLabel || app.dateLabel || app.folderPath);
+
       return `
-        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Heroic Red Mask Head -->
-          <path d="M32 7C18.5 7 10 17.5 10 31.5C10 46 20 57 32 57C44 57 54 46 54 31.5C54 17.5 45.5 7 32 7Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.6"/>
-          <!-- Subtle Web Lines -->
-          <path d="M32 7V57M10 31.5H54M16 15L48 48M48 15L16 48" stroke="#7F1D1D" stroke-width="1.3" stroke-opacity="0.55"/>
-          <path d="M18 22C24 25 40 25 46 22M15 41C23 38 41 38 49 41" stroke="#7F1D1D" stroke-width="1.3" stroke-opacity="0.55"/>
-          <!-- Expressive White Spider Lenses with Thick Black Rims -->
-          <path d="M15 26C19.5 25 25.5 28.5 28.5 34.5C24.5 38 17.5 37.5 14.5 32.5C13.8 30 14 27.5 15 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M49 26C44.5 25 38.5 28.5 35.5 34.5C39.5 38 46.5 37.5 49.5 32.5C50.2 30 50 27.5 49 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
-        </svg>
+        <article class="app-card ${isPinned ? 'is-pinned' : ''}">
+          <a href="${app.launchUrl}" class="card-launch-link">
+            <div class="app-avatar" aria-hidden="true">
+              ${renderChildAvatarSvg(app.repoId, 'card')}
+            </div>
+            <div class="card-info">
+              ${hasMetaBadges ? `
+                <div class="meta-badges">
+                  ${app.versionLabel ? `<span class="badge badge-ver">${app.versionLabel}</span>` : ''}
+                  ${app.dateLabel ? `<span class="badge badge-date">${app.dateLabel}</span>` : ''}
+                  ${app.folderPath ? `<span class="badge badge-folder">📁 ${app.folderPath}</span>` : ''}
+                </div>
+              ` : ''}
+              <h3 class="app-title">${app.displayTitle}</h3>
+              <div class="app-filename" title="${app.path}">${app.fileName}</div>
+            </div>
+          </a>
+
+          <div class="card-right-actions">
+            <button
+              type="button"
+              class="pin-btn ${isPinned ? 'pinned' : ''}"
+              data-action="toggle-pin"
+              data-app-id="${app.appId}"
+              title="${isPinned ? '取消置頂' : '置頂常用'}"
+              aria-label="${isPinned ? '取消置頂' : '置頂常用'}"
+            >
+              <span>${isPinned ? '⭐' : '☆'}</span>
+            </button>
+            <a href="${app.launchUrl}" class="go-chip" aria-label="開啟 ${app.displayTitle}">
+              <span>開始 ➔</span>
+            </a>
+          </div>
+        </article>
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // 4. RENDER SECTIONS & PAGE
-    // -------------------------------------------------------------------------
-    function renderStatusTag(status, count) {
-      if (status === 'loading' && count === 0) {
-        return `<span class="status-tag status-loading">⏳ 掃描中…</span>`;
-      }
-      if (status === 'live') {
-        return `<span class="status-tag status-live">● GitHub 同步 (${count})</span>`;
-      }
-      if (status === 'cache') {
-        return `<span class="status-tag status-cache">⚡ 離線快取 (${count})</span>`;
-      }
-      return `<span class="status-tag status-loading">0 個網頁</span>`;
-    }
+    function renderStudentSection(repoCfg) {
+      const repoState = state.repoStates[repoCfg.id];
+      const filteredApps = getFilteredAppsForRepo(repoCfg.id);
+      const totalRepoCount = repoState.files.length;
 
-    function renderChildSection(repoCfg) {
-      const repoData = state.repoStates[repoCfg.id];
-      const files = repoData.files;
-      const mascotSvg = repoCfg.id === 'celine' ? renderCinnamorollSvg() : renderSpiderManSvg();
+      // Collapsible drawer when viewing 'All', no active search query, and > 4 apps
+      const hasSearch = state.searchQuery.trim() !== '';
+      const canCollapse = state.activeChild === 'all' && !hasSearch && filteredApps.length > COLLAPSE_THRESHOLD;
+      const isExpanded = Boolean(state.expandedSections[repoCfg.id]);
+      const visibleApps = (canCollapse && !isExpanded)
+        ? filteredApps.slice(0, COLLAPSE_THRESHOLD)
+        : filteredApps;
 
-      let listContent = '';
-      if (repoData.status === 'loading' && files.length === 0) {
-        listContent = `
-          <div class="empty-state">
-            <div class="empty-state-title">Loading apps…</div>
-            <div class="empty-state-sub">正在掃描 ${repoCfg.owner}/${repoCfg.repo} …</div>
+      let bodyHtml = '';
+      if (repoState.status === 'loading' && totalRepoCount === 0) {
+        bodyHtml = `
+          <div class="empty-box">
+            <div class="empty-title">Loading apps…</div>
+            <div class="empty-sub">正在掃描 ${repoCfg.owner}/${repoCfg.repo} 內的練習網頁…</div>
           </div>
         `;
-      } else if (files.length === 0) {
-        listContent = `
-          <div class="empty-state">
-            <div class="empty-state-title">No apps found</div>
-            <div class="empty-state-sub">${repoCfg.owner}/${repoCfg.repo} 目前未有其他 .html 練習網頁</div>
+      } else if (totalRepoCount === 0) {
+        bodyHtml = `
+          <div class="empty-box">
+            <div class="empty-title">No apps found</div>
+            <div class="empty-sub">${repoCfg.owner}/${repoCfg.repo} 目前未有練習網頁 (.html)</div>
+          </div>
+        `;
+      } else if (filteredApps.length === 0) {
+        bodyHtml = `
+          <div class="empty-box">
+            <div class="empty-title">No matching apps</div>
+            <div class="empty-sub">沒有符合「${state.searchQuery}」的練習網頁</div>
           </div>
         `;
       } else {
-        listContent = files.map(app => `
-          <a href="${app.href}" class="webapp-item">
-            <div class="webapp-left">
-              <div class="webapp-icon" aria-hidden="true">${app.icon}</div>
-              <div class="webapp-text">
-                <div class="webapp-title-row">
-                  <span class="webapp-title">${app.displayTitle}</span>
-                  ${app.version ? `<span class="ver-badge">${app.version}</span>` : ''}
-                </div>
-                <div class="webapp-filename">${app.fileName}</div>
-              </div>
-            </div>
-            <span class="webapp-go">開始 ➡️</span>
-          </a>
-        `).join('');
+        bodyHtml = `
+          ${visibleApps.map(renderAppCard).join('')}
+          ${canCollapse ? `
+            <button
+              type="button"
+              class="expand-toggle-btn"
+              data-action="toggle-expand"
+              data-repo-id="${repoCfg.id}"
+            >
+              <span>${isExpanded ? 'Collapse ▴' : `Show all ${filteredApps.length} apps ▾`}</span>
+            </button>
+          ` : ''}
+        `;
       }
 
+      const countBadgeText = hasSearch
+        ? `${filteredApps.length} / ${totalRepoCount} 個`
+        : `${totalRepoCount} 個網頁`;
+
       return `
-        <section class="child-section ${repoCfg.themeClass}" aria-label="${repoCfg.childTitle}">
-          <div class="section-banner">
-            <div class="banner-top">
-              <div class="mascot-badge">${mascotSvg}</div>
-              <div class="banner-info">
-                <h2 class="child-name">${repoCfg.childTitle}</h2>
-                <div class="school-name">${repoCfg.schoolSubtitle}</div>
+        <section class="student-section ${repoCfg.themeClass}" aria-label="${repoCfg.childTitle}">
+          <div class="section-header">
+            <div class="section-identity">
+              <div class="mascot-avatar">
+                ${renderChildAvatarSvg(repoCfg.id, 'header')}
+              </div>
+              <div>
+                <h2 class="student-title">${repoCfg.childTitle}</h2>
+                <span class="school-badge">${repoCfg.schoolBadge}</span>
               </div>
             </div>
-            <div class="banner-actions">
-              <span class="root-url-pill" title="${repoCfg.rootUrl}">icaruschung.github.io/${repoCfg.repo}/</span>
-              <a href="${repoCfg.rootUrl}" class="root-open-btn">
-                <span>開啟主頁 ↗</span>
-              </a>
-            </div>
+            <span class="count-pill">
+              <span>${repoState.status === 'cache' ? '⚡' : '📚'}</span>
+              <span>${countBadgeText}</span>
+            </span>
           </div>
 
-          <div class="section-body">
-            <div class="sub-header-row">
-              <span>已偵測的練習網頁 (.html)</span>
-              ${renderStatusTag(repoData.status, files.length)}
-            </div>
-            ${listContent}
+          <div class="cards-list">
+            ${bodyHtml}
           </div>
         </section>
       `;
@@ -866,53 +1311,156 @@
       const root = document.getElementById('app');
       if (!root) return;
 
+      const celineTotal = state.repoStates.celine.files.length;
+      const lucasTotal = state.repoStates.lucas.files.length;
+      const grandTotal = celineTotal + lucasTotal;
+
+      const sectionsToRender = REPOS.filter(cfg =>
+        state.activeChild === 'all' || state.activeChild === cfg.id
+      );
+
       root.innerHTML = `
-        <header class="top-header">
-          <div class="hub-brand">
-            <div class="hub-logo" aria-hidden="true">📚</div>
-            <div>
-              <h1 class="hub-title">Family Study Hub</h1>
-              <div class="hub-sub">Celine (MCSPS) &amp; Lucas (APSKT) 學習主頁</div>
+        ${renderWisdomBanner()}
+
+        <header class="sticky-top">
+          <div class="header-bar">
+            <div class="brand-group">
+              <div class="brand-icon" aria-hidden="true">📚</div>
+              <div style="min-width:0;">
+                <h1 class="brand-title">Family Study Hub · 家庭學習中心</h1>
+                <div class="brand-meta">
+                  ${state.lastSynced ? `已同步 ${state.lastSynced} · 共 ${grandTotal} 個練習` : '自動偵測 GitHub 練習網頁'}
+                </div>
+              </div>
             </div>
+
+            <button
+              type="button"
+              class="refresh-btn ${state.isRefreshing ? 'spinning' : ''}"
+              data-action="refresh"
+              title="重新整理清單"
+              aria-label="重新整理清單"
+            >
+              <span>🔄</span>
+            </button>
           </div>
-          <button
-            type="button"
-            class="refresh-btn ${state.isRefreshing ? 'spinning' : ''}"
-            data-action="refresh"
-            title="重新掃描兩個 Repository"
-            aria-label="重新掃描兩個 Repository"
-          >
-            <span>🔄</span>
-          </button>
+
+          <!-- Instant Keyword Search -->
+          <div class="search-wrap">
+            <input
+              type="search"
+              class="search-input"
+              data-action="search"
+              value="${state.searchQuery}"
+              placeholder="🔍 搜尋標題或檔名…"
+              aria-label="搜尋練習網頁"
+            />
+            ${state.searchQuery ? `
+              <button type="button" class="clear-search-btn" data-action="clear-search" aria-label="清除搜尋">
+                <span>✕</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Child Switcher Tabs -->
+          <div class="child-tabs" role="tablist" aria-label="選擇小朋友">
+            <button
+              type="button"
+              class="child-tab ${state.activeChild === 'all' ? 'active-all' : ''}"
+              data-action="set-child"
+              data-child="all"
+            >
+              <span>All (${grandTotal})</span>
+            </button>
+            <button
+              type="button"
+              class="child-tab ${state.activeChild === 'celine' ? 'active-celine' : ''}"
+              data-action="set-child"
+              data-child="celine"
+            >
+              <span class="tab-icon-badge">${renderCinnamorollSvg(18, 14)}</span>
+              <span>Celine (${celineTotal})</span>
+            </button>
+            <button
+              type="button"
+              class="child-tab ${state.activeChild === 'lucas' ? 'active-lucas' : ''}"
+              data-action="set-child"
+              data-child="lucas"
+            >
+              <span class="tab-icon-badge">${renderSpiderManSvg(14, 14)}</span>
+              <span>Lucas (${lucasTotal})</span>
+            </button>
+          </div>
         </header>
 
-        <main class="main-stack">
-          ${REPOS.map(renderChildSection).join('')}
+        <main class="main-content">
+          ${sectionsToRender.map(renderStudentSection).join('')}
         </main>
 
         <footer class="hub-footer">
-          <div>${state.lastSynced ? `最後同步時間：${state.lastSynced}` : '自動從 GitHub 掃描真實上傳的 .html 練習網頁'}</div>
-          <div>將此頁「加入主畫面」即可一鍵開啟 Celine 與 Lucas 所有溫習網頁</div>
+          <div>點 ⭐ 可將明天測驗置頂至最上方 · 將此頁加入手機主畫面一鍵開啟</div>
         </footer>
 
-        <div id="hub-toast" class="toast ${state.toastMsg ? '' : 'hidden'}">
+        <div id="fsh-toast" class="toast ${state.toastMsg ? '' : 'hidden'}">
           ${state.toastMsg || ''}
         </div>
       `;
     }
 
     // -------------------------------------------------------------------------
-    // 5. EVENT DELEGATION
+    // 6. UNIFIED EVENT DELEGATION
     // -------------------------------------------------------------------------
     function bindEvents() {
-      const root = document.getElementById('app');
-      if (!root) return;
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-action]');
+        if (!trigger) return;
 
-      root.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        if (btn.dataset.action === 'refresh') {
+        const action = trigger.dataset.action;
+
+        if (action === 'next-wisdom') {
+          state.wisdomIndex = getRandomWisdomIndex(state.wisdomIndex);
+          render();
+        } else if (action === 'refresh') {
           scanAllRepos(true);
+        } else if (action === 'set-child') {
+          const child = trigger.dataset.child;
+          if (child && state.activeChild !== child) {
+            state.activeChild = child;
+            render();
+          }
+        } else if (action === 'toggle-pin') {
+          const appId = trigger.dataset.appId;
+          if (!appId) return;
+          if (state.pinnedSet.has(appId)) {
+            state.pinnedSet.delete(appId);
+            showToast('已取消置頂');
+          } else {
+            state.pinnedSet.add(appId);
+            showToast('⭐ 已置頂到最上方！');
+          }
+          safeSetJSON(STORAGE_KEYS.PINNED, Array.from(state.pinnedSet));
+          render();
+        } else if (action === 'toggle-expand') {
+          const repoId = trigger.dataset.repoId;
+          if (!repoId) return;
+          state.expandedSections[repoId] = !state.expandedSections[repoId];
+          render();
+        } else if (action === 'clear-search') {
+          state.searchQuery = '';
+          render();
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const input = e.target.closest('[data-action="search"]');
+        if (!input) return;
+        state.searchQuery = input.value;
+        const caret = input.selectionStart;
+        render();
+        const nextInput = document.querySelector('[data-action="search"]');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(caret, caret);
         }
       });
     }
