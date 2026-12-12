@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>📚 Family Study Hub — Celine &amp; Lucas 學習溫習主頁</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #EBF5FF;
+      --bg-shell: #F6FAFF;
+      --ink-main: #0F294A;
+      --ink-sub: #475569;
+      --ink-muted: #64748B;
+
+      /* Celine (MCSPS — Cinnamoroll Sky-Blue) */
+      --celine-bg: #E0F2FE;
+      --celine-tint: #F0F9FF;
+      --celine-border: #7DD3FC;
+      --celine-primary: #0284C7;
+      --celine-accent: #38BDF8;
+      --celine-pink: #F472B6;
+
+      /* Lucas (APSKT — Spider-Man Red & Royal Blue) */
+      --lucas-bg: #FEE2E2;
+      --lucas-tint: #FFF5F5;
+      --lucas-border: #FCA5A5;
+      --lucas-primary: #DC2626;
+      --lucas-accent: #EF4444;
+      --lucas-blue: #1D4ED8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #DBEAFE 0%, #EBF5FF 50%, #F8FAFC 100%);
+      font-family: 'Nunito', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-main);
+    }
+
+    /* Unified touch-safe interaction */
+    button, a, [data-action] {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    button > *, [data-action] > * {
+      pointer-events: none;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100dvh - 32px);
+        border-radius: 30px;
+        border: 2px solid #BAE6FD;
+        box-shadow: 0 16px 38px rgba(15, 41, 74, 0.12);
+      }
+    }
+
+    /* Top Header */
+    .top-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 14px 16px;
+      border-bottom: 2px solid #E0F2FE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hub-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 55%, #EF4444 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+      flex-shrink: 0;
+    }
+
+    .hub-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+
+    .hub-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+
+    .refresh-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 2px solid #BAE6FD;
+      background: #FFFFFF;
+      color: var(--celine-primary);
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.1);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .refresh-btn:active {
+      transform: scale(0.92);
+      background: #F0F9FF;
+    }
+    .refresh-btn.spinning span {
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Main Container */
+    .main-stack {
+      flex: 1;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Child Section Card */
+    .child-section {
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .child-section.theme-celine {
+      border: 2.5px solid var(--celine-border);
+    }
+    .child-section.theme-lucas {
+      border: 2.5px solid var(--lucas-border);
+    }
+
+    /* Section Hero Banner */
+    .section-banner {
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .theme-celine .section-banner {
+      background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+      border-bottom: 2px solid #BAE6FD;
+    }
+    .theme-lucas .section-banner {
+      background: linear-gradient(135deg, #FEE2E2 0%, #EFF6FF 100%);
+      border-bottom: 2px solid #FECACA;
+    }
+
+    .banner-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .mascot-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 41, 74, 0.08);
+    }
+    .theme-celine .mascot-badge {
+      border: 2px solid var(--celine-accent);
+    }
+    .theme-lucas .mascot-badge {
+      border: 2px solid var(--lucas-accent);
+    }
+
+    .banner-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .child-name {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .theme-celine .child-name {
+      color: #0369A1;
+    }
+    .theme-lucas .child-name {
+      color: #B91C1C;
+    }
+
+    .school-name {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      line-height: 1.3;
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .root-url-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .theme-celine .root-url-pill {
+      border: 1px solid #BAE6FD;
+    }
+    .theme-lucas .root-url-pill {
+      border: 1px solid #FECACA;
+    }
+
+    .root-open-btn {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 12px;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+    .root-open-btn:active {
+      transform: scale(0.95);
+    }
+    .theme-celine .root-open-btn {
+      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%);
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    }
+    .theme-lucas .root-open-btn {
+      background: linear-gradient(135deg, #DC2626 0%, #1D4ED8 100%);
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Section Body (Discovered Apps List) */
+    .section-body {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+
+    .status-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .status-live {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+    .status-cache {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .status-loading {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    /* Individual Webapp Link Row */
+    .webapp-item {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .webapp-item:active {
+      transform: scale(0.98);
+    }
+
+    .theme-celine .webapp-item {
+      border: 1.5px solid #BAE6FD;
+      background: #F8FCFF;
+    }
+    .theme-celine .webapp-item:hover {
+      background: #E0F2FE;
+    }
+
+    .theme-lucas .webapp-item {
+      border: 1.5px solid #FECACA;
+      background: #FFF9F9;
+    }
+    .theme-lucas .webapp-item:hover {
+      background: #FEE2E2;
+    }
+
+    .webapp-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .webapp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+    .theme-celine .webapp-icon {
+      border: 1.5px solid #BAE6FD;
+    }
+    .theme-lucas .webapp-icon {
+      border: 1.5px solid #FECACA;
+    }
+
+    .webapp-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .webapp-title-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .webapp-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .ver-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .theme-celine .ver-badge {
+      background: #FCE7F3;
+      color: #BE185D;
+    }
+    .theme-lucas .ver-badge {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .webapp-filename {
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .webapp-go {
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .theme-celine .webapp-go {
+      background: #0284C7;
+    }
+    .theme-lucas .webapp-go {
+      background: #DC2626;
+    }
+
+    /* Strict Empty State */
+    .empty-state {
+      padding: 18px 12px;
+      border-radius: 16px;
+      border: 1.5px dashed #CBD5E1;
+      background: #F8FAFC;
+      text-align: center;
+    }
+    .empty-state-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink-sub);
+    }
+    .empty-state-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .hub-footer {
+      padding: 6px 16px 18px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 41, 74, 0.94);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.25);
+      z-index: 50;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * Unified Family Study Hub — Celine (MCSPS) & Lucas (APSKT)
+     * Zero sample/placeholder apps: strictly scans live GitHub repositories
+     * (`icaruschung/mcsps` and `icaruschung/apskt`) and caches only real files.
+     * =========================================================================
+     */
+
+    const REPOS = [
+      {
+        id: 'celine',
+        owner: 'icaruschung',
+        repo: 'mcsps',
+        rootUrl: 'https://icaruschung.github.io/mcsps/',
+        themeClass: 'theme-celine',
+        childTitle: 'Celine · 熙姸學習天地',
+        schoolSubtitle: 'MCSPS 瑪利諾修院學校小學部',
+        cacheKey: 'family_hub_real_cache_mcsps_v1'
+      },
+      {
+        id: 'lucas',
+        owner: 'icaruschung',
+        repo: 'apskt',
+        rootUrl: 'https://icaruschung.github.io/apskt/',
+        themeClass: 'theme-lucas',
+        childTitle: 'Lucas · 蜘蛛俠學習基地',
+        schoolSubtitle: 'APSKT 九龍塘宣道小學',
+        cacheKey: 'family_hub_real_cache_apskt_v1'
+      }
+    ];
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const state = {
+      isRefreshing: false,
+      lastSynced: '',
+      toastMsg: '',
+      repoStates: {
+        celine: { files: [], status: 'loading' }, // 'loading' | 'live' | 'cache' | 'empty'
+        lucas: { files: [], status: 'loading' }
+      }
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg, duration = 2000) {
+      state.toastMsg = msg;
+      const el = document.getElementById('hub-toast');
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        state.toastMsg = '';
+        const t = document.getElementById('hub-toast');
+        if (t) t.classList.add('hidden');
+      }, duration);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. FILENAME FORMATTER & VALIDATOR
+    // -------------------------------------------------------------------------
+    function isValidAppHtml(path) {
+      if (!path || typeof path !== 'string') return false;
+      const lower = path.toLowerCase();
+      if (!lower.endsWith('.html')) return false;
+      if (lower === 'index.html' || lower.endsWith('/index.html')) return false;
+      return true;
+    }
+
+    function formatWebappItem(repoCfg, filePath) {
+      const cleanPath = String(filePath || '').replace(/^\/+/, '');
+      const fileName = cleanPath.split('/').pop();
+      const lower = cleanPath.toLowerCase();
+
+      // Extract version badge if present (e.g., v16, v2.1)
+      const verMatch = fileName.match(/[_-](v\d+(?:\.\d+)?)/i);
+      const version = verMatch ? verMatch[1].toLowerCase() : '';
+
+      // Subject icon inference
+      let icon = repoCfg.id === 'celine' ? '🎀' : '🕷️';
+      if (lower.includes('chi') || lower.includes('p3c') || lower.includes('p1c') || lower.includes('edb') || lower.includes('boat') || lower.includes('sprint') || lower.includes('默')) {
+        icon = '🈶';
+      } else if (lower.includes('eng') || lower.includes('p3e') || lower.includes('p1e') || lower.includes('spell') || lower.includes('vocab')) {
+        icon = '🔤';
+      } else if (lower.includes('gs') || lower.includes('sci') || lower.includes('general')) {
+        icon = '🌏';
+      } else if (lower.includes('math')) {
+        icon = '🔢';
+      }
+
+      const displayTitle = fileName
+        .replace(/\.html$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+      const href = `${repoCfg.rootUrl}${encodedPath}`;
+
+      return {
+        path: cleanPath,
+        fileName,
+        displayTitle,
+        version,
+        icon,
+        href
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. GITHUB REPOSITORY DISCOVERY (TREES API + CONTENTS API FALLBACK)
+    // -------------------------------------------------------------------------
+    async function fetchRepoHtmlPaths(owner, repo) {
+      // Primary: Git Trees API (recursive=1 discovers root + subfolder .html apps)
+      const branches = ['main', 'master'];
+      for (const branch of branches) {
+        try {
+          const treeUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+          const res = await fetch(treeUrl, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const tree = Array.isArray(data.tree) ? data.tree : [];
+            return tree
+              .filter(node => node && node.type === 'blob' && isValidAppHtml(node.path))
+              .map(node => node.path);
+          }
+        } catch (e) {
+          // Try next branch or fallback
+        }
+      }
+
+      // Fallback: Contents API for root directory
+      const contentsUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
+      const cRes = await fetch(contentsUrl, {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (!cRes.ok) {
+        throw new Error(`GitHub API HTTP ${cRes.status}`);
+      }
+      const items = await cRes.json();
+      if (!Array.isArray(items)) return [];
+      return items
+        .filter(item => item && item.type === 'file' && isValidAppHtml(item.path || item.name))
+        .map(item => item.path || item.name);
+    }
+
+    async function scanSingleRepo(repoCfg, manualRefresh) {
+      // Hydrate real offline cache first if available
+      const cached = safeGetJSON(repoCfg.cacheKey, null);
+      if (cached && cached.repo === `${repoCfg.owner}/${repoCfg.repo}` && Array.isArray(cached.paths) && cached.paths.length > 0) {
+        state.repoStates[repoCfg.id] = {
+          files: cached.paths.map(p => formatWebappItem(repoCfg, p)),
+          status: 'cache'
+        };
+        if (!manualRefresh) render();
+      }
+
+      try {
+        const rawPaths = await fetchRepoHtmlPaths(repoCfg.owner, repoCfg.repo);
+        const uniquePaths = Array.from(new Set(rawPaths.filter(isValidAppHtml)))
+          .sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' }));
+
+        // Save ONLY real discovered file paths in localStorage
+        safeSetJSON(repoCfg.cacheKey, {
+          repo: `${repoCfg.owner}/${repoCfg.repo}`,
+          paths: uniquePaths
+        });
+
+        state.repoStates[repoCfg.id] = {
+          files: uniquePaths.map(p => formatWebappItem(repoCfg, p)),
+          status: uniquePaths.length > 0 ? 'live' : 'empty'
+        };
+      } catch (err) {
+        // Never fall back to fake sample apps; preserve real cache if present, else empty
+        const existing = state.repoStates[repoCfg.id].files;
+        if (existing.length > 0) {
+          state.repoStates[repoCfg.id].status = 'cache';
+        } else {
+          state.repoStates[repoCfg.id] = {
+            files: [],
+            status: 'empty'
+          };
+        }
+      }
+    }
+
+    async function scanAllRepos(manualRefresh = false) {
+      state.isRefreshing = true;
+      render();
+
+      await Promise.all(REPOS.map(cfg => scanSingleRepo(cfg, manualRefresh)));
+
+      state.lastSynced = new Date().toLocaleTimeString('zh-HK', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      state.isRefreshing = false;
+      render();
+
+      if (manualRefresh) {
+        const cCount = state.repoStates.celine.files.length;
+        const lCount = state.repoStates.lucas.files.length;
+        showToast(`✅ 同步完成！Celine (${cCount}) · Lucas (${lCount})`);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. CUSTOM INLINE SVGS (CINNAMOROLL & SPIDER-MAN)
+    // -------------------------------------------------------------------------
+    function renderCinnamorollSvg() {
+      return `
+        <svg width="42" height="34" viewBox="0 0 96 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M28 36C14 33 3 38 2 48C1 56 12 58 23 51C27 48 29 42 30 38" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M68 36C82 33 93 38 94 48C95 56 84 58 73 51C69 48 67 42 66 38" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="48" cy="40" rx="21" ry="17.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2"/>
+          <path d="M61 18L54 23.5L61 28L63.5 22.5L61 18Z" fill="#F472B6" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M69 19L63.5 22.5L67 28L72.5 24.5L69 19Z" fill="#F472B6" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="64" cy="23" r="2.6" fill="#0284C7"/>
+          <ellipse cx="40.5" cy="40" rx="2.6" ry="3.5" fill="#0284C7"/>
+          <ellipse cx="55.5" cy="40" rx="2.6" ry="3.5" fill="#0284C7"/>
+          <ellipse cx="34.5" cy="45.5" rx="3.8" ry="2.2" fill="#F472B6" fill-opacity="0.75"/>
+          <ellipse cx="61.5" cy="45.5" rx="3.8" ry="2.2" fill="#F472B6" fill-opacity="0.75"/>
+          <path d="M44 44.5C45.2 46.5 46.8 46.5 48 44.5C49.2 46.5 50.8 46.5 52 44.5" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function renderSpiderManSvg() {
+      return `
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Heroic Red Mask Head -->
+          <path d="M32 7C18.5 7 10 17.5 10 31.5C10 46 20 57 32 57C44 57 54 46 54 31.5C54 17.5 45.5 7 32 7Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.6"/>
+          <!-- Subtle Web Lines -->
+          <path d="M32 7V57M10 31.5H54M16 15L48 48M48 15L16 48" stroke="#7F1D1D" stroke-width="1.3" stroke-opacity="0.55"/>
+          <path d="M18 22C24 25 40 25 46 22M15 41C23 38 41 38 49 41" stroke="#7F1D1D" stroke-width="1.3" stroke-opacity="0.55"/>
+          <!-- Expressive White Spider Lenses with Thick Black Rims -->
+          <path d="M15 26C19.5 25 25.5 28.5 28.5 34.5C24.5 38 17.5 37.5 14.5 32.5C13.8 30 14 27.5 15 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M49 26C44.5 25 38.5 28.5 35.5 34.5C39.5 38 46.5 37.5 49.5 32.5C50.2 30 50 27.5 49 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. RENDER SECTIONS & PAGE
+    // -------------------------------------------------------------------------
+    function renderStatusTag(status, count) {
+      if (status === 'loading' && count === 0) {
+        return `<span class="status-tag status-loading">⏳ 掃描中…</span>`;
+      }
+      if (status === 'live') {
+        return `<span class="status-tag status-live">● GitHub 同步 (${count})</span>`;
+      }
+      if (status === 'cache') {
+        return `<span class="status-tag status-cache">⚡ 離線快取 (${count})</span>`;
+      }
+      return `<span class="status-tag status-loading">0 個網頁</span>`;
+    }
+
+    function renderChildSection(repoCfg) {
+      const repoData = state.repoStates[repoCfg.id];
+      const files = repoData.files;
+      const mascotSvg = repoCfg.id === 'celine' ? renderCinnamorollSvg() : renderSpiderManSvg();
+
+      let listContent = '';
+      if (repoData.status === 'loading' && files.length === 0) {
+        listContent = `
+          <div class="empty-state">
+            <div class="empty-state-title">Loading apps…</div>
+            <div class="empty-state-sub">正在掃描 ${repoCfg.owner}/${repoCfg.repo} …</div>
+          </div>
+        `;
+      } else if (files.length === 0) {
+        listContent = `
+          <div class="empty-state">
+            <div class="empty-state-title">No apps found</div>
+            <div class="empty-state-sub">${repoCfg.owner}/${repoCfg.repo} 目前未有其他 .html 練習網頁</div>
+          </div>
+        `;
+      } else {
+        listContent = files.map(app => `
+          <a href="${app.href}" class="webapp-item">
+            <div class="webapp-left">
+              <div class="webapp-icon" aria-hidden="true">${app.icon}</div>
+              <div class="webapp-text">
+                <div class="webapp-title-row">
+                  <span class="webapp-title">${app.displayTitle}</span>
+                  ${app.version ? `<span class="ver-badge">${app.version}</span>` : ''}
+                </div>
+                <div class="webapp-filename">${app.fileName}</div>
+              </div>
+            </div>
+            <span class="webapp-go">開始 ➡️</span>
+          </a>
+        `).join('');
+      }
+
+      return `
+        <section class="child-section ${repoCfg.themeClass}" aria-label="${repoCfg.childTitle}">
+          <div class="section-banner">
+            <div class="banner-top">
+              <div class="mascot-badge">${mascotSvg}</div>
+              <div class="banner-info">
+                <h2 class="child-name">${repoCfg.childTitle}</h2>
+                <div class="school-name">${repoCfg.schoolSubtitle}</div>
+              </div>
+            </div>
+            <div class="banner-actions">
+              <span class="root-url-pill" title="${repoCfg.rootUrl}">icaruschung.github.io/${repoCfg.repo}/</span>
+              <a href="${repoCfg.rootUrl}" class="root-open-btn">
+                <span>開啟主頁 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="section-body">
+            <div class="sub-header-row">
+              <span>已偵測的練習網頁 (.html)</span>
+              ${renderStatusTag(repoData.status, files.length)}
+            </div>
+            ${listContent}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      root.innerHTML = `
+        <header class="top-header">
+          <div class="hub-brand">
+            <div class="hub-logo" aria-hidden="true">📚</div>
+            <div>
+              <h1 class="hub-title">Family Study Hub</h1>
+              <div class="hub-sub">Celine (MCSPS) &amp; Lucas (APSKT) 學習主頁</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="refresh-btn ${state.isRefreshing ? 'spinning' : ''}"
+            data-action="refresh"
+            title="重新掃描兩個 Repository"
+            aria-label="重新掃描兩個 Repository"
+          >
+            <span>🔄</span>
+          </button>
+        </header>
+
+        <main class="main-stack">
+          ${REPOS.map(renderChildSection).join('')}
+        </main>
+
+        <footer class="hub-footer">
+          <div>${state.lastSynced ? `最後同步時間：${state.lastSynced}` : '自動從 GitHub 掃描真實上傳的 .html 練習網頁'}</div>
+          <div>將此頁「加入主畫面」即可一鍵開啟 Celine 與 Lucas 所有溫習網頁</div>
+        </footer>
+
+        <div id="hub-toast" class="toast ${state.toastMsg ? '' : 'hidden'}">
+          ${state.toastMsg || ''}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EVENT DELEGATION
+    // -------------------------------------------------------------------------
+    function bindEvents() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      root.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'refresh') {
+          scanAllRepos(true);
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      render();
+      scanAllRepos(false);
+    });
+  </script>
+</body>
+</html>
