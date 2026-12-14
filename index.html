@@ -3,42 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0284C7" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Family Study Hub · 家庭學習中心</title>
-
+  <title>Chung's Learning Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --bg-shell: #F5F9FF;
-      --surface: #FFFFFF;
-      --ink-main: #0F294A;
-      --ink-sub: #475569;
-      --ink-muted: #64748B;
-      --border-soft: #DCE8F8;
-
-      /* Celine (MCSPS — Cinnamoroll Pastel Sky-Blue) */
-      --celine-primary: #0284C7;
-      --celine-soft: #E0F2FE;
-      --celine-tint: #F2F9FF;
-      --celine-border: #7DD3FC;
-      --celine-accent: #38BDF8;
-
-      /* Lucas (APSKT — Spider-Man Red & Blue) */
-      --lucas-primary: #DC2626;
-      --lucas-soft: #FEE2E2;
-      --lucas-tint: #FFF6F6;
-      --lucas-border: #FCA5A5;
-
-      /* Pin Star */
-      --gold-star: #F59E0B;
-      --gold-bg: #FEF3C7;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -47,13 +20,14 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #DBEAFE 0%, #E8F2FC 55%, #F8FAFC 100%);
-      font-family: 'Nunito', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink-main);
+      background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 50%, #f0f9ff 100%);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      overflow-x: hidden;
     }
 
-    /* Unified touch-safe interaction */
     button, a, [data-action] {
       touch-action: manipulation;
       cursor: pointer;
@@ -62,796 +36,80 @@
       pointer-events: none;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100dvh;
-      margin: 0 auto;
-      background: var(--bg-shell);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    @media (min-width: 500px) {
-      body {
-        padding: 16px 0;
-      }
-      .app-shell {
-        min-height: calc(100dvh - 32px);
-        border-radius: 30px;
-        border: 2px solid #BAE6FD;
-        box-shadow: 0 18px 42px rgba(15, 41, 74, 0.12);
-      }
-    }
-
-    /* =====================================================================
-       TOP EYE-CATCHING GROWTH MINDSET WISDOM BANNER
-       ===================================================================== */
-    .wisdom-banner-wrap {
-      padding: 12px 14px 4px;
-      background: linear-gradient(180deg, #EFF8FF 0%, rgba(255, 255, 255, 0.96) 100%);
-    }
-
-    .wisdom-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 13px 14px 11px;
-      background: linear-gradient(135deg, #FEF9C3 0%, #FFFBEB 42%, #E0F2FE 100%);
-      border: 2px solid #FCD34D;
-      box-shadow:
-        0 6px 18px rgba(245, 158, 11, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.14s ease, box-shadow 0.2s ease;
-    }
-
-    .wisdom-card:active {
-      transform: scale(0.985);
-    }
-
-    /* Subtle Shimmer Glow Sweep */
-    .wisdom-card::after {
-      content: '';
-      position: absolute;
-      top: -40%;
-      left: -60%;
-      width: 45%;
-      height: 180%;
-      background: linear-gradient(
-        105deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.65) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: rotate(18deg);
-      animation: wisdomShimmer 5.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes wisdomShimmer {
-      0%, 55% { left: -60%; }
-      100% { left: 140%; }
-    }
-
-    .wisdom-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .wisdom-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      color: #92400E;
-      background: rgba(254, 243, 199, 0.95);
-      border: 1px solid #FBBF24;
-      padding: 2.5px 9px;
-      border-radius: 999px;
-    }
-
-    .wisdom-swap-btn {
-      border: 1.5px solid #F59E0B;
-      background: #FFFFFF;
-      color: #B45309;
-      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.16);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .wisdom-swap-btn:active {
-      transform: scale(0.92);
-      background: #FEF3C7;
-    }
-
-    .wisdom-main-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-top: 9px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .wisdom-trophy-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-      animation: floatBadge 2.8s ease-in-out infinite;
-    }
-
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(-3deg); }
-    }
-
-    .wisdom-quote-text {
-      margin: 0;
-      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0F294A;
-      line-height: 1.25;
-      letter-spacing: 0.2px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-      animation: quotePop 0.24s ease-out;
-    }
-
-    @keyframes quotePop {
-      0% { opacity: 0.35; transform: translateY(3px) scale(0.98); }
+    @keyframes mottoFadeIn {
+      0%   { opacity: 0; transform: translateY(5px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    .wisdom-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(245, 158, 11, 0.35);
-      position: relative;
-      z-index: 2;
+    .motto-animate {
+      animation: mottoFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .wisdom-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-2.5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
 
-    .wisdom-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #FDE68A;
-      border: 1px solid #F59E0B;
-      transition: all 0.2s ease;
-    }
-
-    .wisdom-dot.active {
-      width: 18px;
-      background: #F59E0B;
-    }
-
-    .wisdom-counter {
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #92400E;
-    }
-
-    /* =====================================================================
-       STICKY TOP HEADER & CONTROLS
-       ===================================================================== */
-    .sticky-top {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--border-soft);
-      padding: 10px 14px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.05);
-    }
-
-    .header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0284C7 0%, #38BDF8 50%, #DC2626 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 3px 9px rgba(2, 132, 199, 0.22);
-    }
-
-    .brand-title {
-      margin: 0;
-      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-meta {
-      margin: 1px 0 0;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-muted);
-    }
-
-    .refresh-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      border: 1.5px solid #BAE6FD;
-      background: #F0F9FF;
-      color: var(--celine-primary);
-      font-size: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .refresh-btn:active {
-      transform: scale(0.92);
-      background: #E0F2FE;
-    }
-    .refresh-btn.spinning span {
-      display: inline-block;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Keyword Search Box */
-    .search-wrap {
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      padding: 8.5px 34px 8.5px 12px;
-      border-radius: 13px;
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
-      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-main);
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .search-input::placeholder {
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .search-input:focus {
-      background: #FFFFFF;
-      border-color: var(--celine-primary);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
-    .clear-search-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: none;
-      background: #E2E8F0;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Child Switcher Segmented Tabs */
-    .child-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #F1F5F9;
-      padding: 4px;
-      border-radius: 14px;
-    }
-
-    .child-tab {
-      border: none;
-      background: transparent;
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ink-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .child-tab.active-all {
-      background: #FFFFFF;
-      color: var(--ink-main);
-      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.09);
-    }
-    .child-tab.active-celine {
-      background: var(--celine-primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 7px rgba(2, 132, 199, 0.28);
-    }
-    .child-tab.active-lucas {
-      background: var(--lucas-primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 7px rgba(220, 38, 38, 0.28);
-    }
-
-    .tab-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      border-radius: 999px;
-      padding: 1px 4px;
-      box-shadow: 0 1px 3px rgba(15, 41, 74, 0.12);
-    }
-
-    /* Main Content Stack */
-    .main-content {
-      flex: 1;
-      padding: 12px 13px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Student Section Card */
-    .student-section {
-      background: var(--surface);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 5px 16px rgba(15, 41, 74, 0.05);
-      display: flex;
-      flex-direction: column;
-    }
-    .student-section.theme-celine {
-      border: 2px solid var(--celine-border);
-    }
-    .student-section.theme-lucas {
-      border: 2px solid var(--lucas-border);
-    }
-
-    .section-header {
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .theme-celine .section-header {
-      background: linear-gradient(135deg, var(--celine-soft) 0%, #F0F9FF 100%);
-      border-bottom: 1.5px solid #BAE6FD;
-    }
-    .theme-lucas .section-header {
-      background: linear-gradient(135deg, var(--lucas-soft) 0%, #EFF6FF 100%);
-      border-bottom: 1.5px solid #FECACA;
-    }
-
-    .section-identity {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .mascot-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.07);
-    }
-    .theme-celine .mascot-avatar {
-      border: 1.5px solid var(--celine-accent);
-    }
-    .theme-lucas .mascot-avatar {
-      border: 1.5px solid var(--lucas-primary);
-    }
-
-    .student-title {
-      margin: 0;
-      font-family: 'Fredoka', 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-    .theme-celine .student-title {
-      color: #0369A1;
-    }
-    .theme-lucas .student-title {
-      color: #B91C1C;
-    }
-
-    .school-badge {
-      display: inline-block;
-      margin-top: 2px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink-sub);
-    }
-
-    .count-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 900;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .theme-celine .count-pill {
-      background: #FFFFFF;
-      color: var(--celine-primary);
-      border: 1.5px solid #7DD3FC;
-    }
-    .theme-lucas .count-pill {
-      background: #FFFFFF;
-      color: var(--lucas-primary);
-      border: 1.5px solid #FCA5A5;
-    }
-
-    /* App Cards List */
-    .cards-list {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .app-card {
-      position: relative;
-      display: flex;
-      align-items: stretch;
-      border-radius: 15px;
-      background: #FFFFFF;
-      overflow: hidden;
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
-    }
-    .app-card:active {
-      transform: scale(0.985);
-    }
-
-    .theme-celine .app-card {
-      border: 1.5px solid #BAE6FD;
-      background: var(--celine-tint);
-    }
-    .theme-lucas .app-card {
-      border: 1.5px solid #FECACA;
-      background: var(--lucas-tint);
-    }
-
-    .app-card.is-pinned {
-      border-color: var(--gold-star);
-      background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 45%);
-    }
-
-    /* Direct App Launch Link */
-    .card-launch-link {
-      flex: 1;
-      min-width: 0;
-      text-decoration: none;
-      color: inherit;
-      padding: 10px 8px 10px 11px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .theme-celine .app-avatar {
-      border: 1.5px solid #BAE6FD;
-    }
-    .theme-lucas .app-avatar {
-      border: 1.5px solid #FECACA;
-    }
-
-    .card-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .meta-badges {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
-    }
-
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1.5px 7px;
-      border-radius: 6px;
-      line-height: 1.3;
-    }
-    .badge-ver {
-      background: #EDE9FE;
-      color: #5B21B6;
-    }
-    .badge-date {
-      background: #F1F5F9;
-      color: #334155;
-    }
-    .badge-folder {
-      background: #E2E8F0;
-      color: #475569;
-    }
-
-    .app-title {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--ink-main);
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .app-filename {
-      margin-top: 2px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Right Controls: Pin Star + Launch Chip */
-    .card-right-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding-right: 9px;
-      flex-shrink: 0;
-    }
-
-    .pin-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1.5px solid #E2E8F0;
-      background: #FFFFFF;
-      font-size: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease;
-    }
-    .pin-btn.pinned {
-      background: var(--gold-bg);
-      border-color: var(--gold-star);
-    }
-    .pin-btn:active {
-      transform: scale(0.88);
-    }
-
-    .go-chip {
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 7px 9px;
-      border-radius: 10px;
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .theme-celine .go-chip {
-      background: var(--celine-primary);
-    }
-    .theme-lucas .go-chip {
-      background: var(--lucas-primary);
-    }
-
-    /* Collapsible "Show all X apps" Toggle */
-    .expand-toggle-btn {
-      width: 100%;
-      margin-top: 2px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
-      font-size: 12px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .expand-toggle-btn:active {
-      transform: scale(0.98);
-    }
-    .theme-celine .expand-toggle-btn {
-      background: #E0F2FE;
-      border: 1.5px solid #7DD3FC;
-      color: #0369A1;
-    }
-    .theme-lucas .expand-toggle-btn {
-      background: #FEE2E2;
-      border: 1.5px solid #FCA5A5;
-      color: #B91C1C;
-    }
-
-    /* Empty / Loading State */
-    .empty-box {
-      padding: 20px 12px;
-      border-radius: 14px;
-      border: 1.5px dashed #CBD5E1;
-      background: #F8FAFC;
-      text-align: center;
-    }
-    .empty-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--ink-sub);
-    }
-    .empty-sub {
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    /* Footer */
-    .hub-footer {
-      padding: 4px 14px 18px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 41, 74, 0.95);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 8px 16px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.25);
-      z-index: 60;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-    .toast.hidden {
-      display: none;
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body>
-  <div id="app" class="app-shell"></div>
+<body class="flex items-start sm:items-center justify-center sm:py-3">
+  <!-- Main Compact Container: fits comfortably on mobile & desktop without initial scrolling -->
+  <div id="app" class="relative w-full max-w-[680px] min-h-[100dvh] sm:min-h-0 sm:max-h-[95dvh] bg-white/85 backdrop-blur-md sm:rounded-[30px] sm:border sm:border-slate-200/90 sm:shadow-xl flex flex-col justify-between overflow-y-auto custom-scroll p-3 sm:p-4 gap-2.5">
+    <!-- Rendered dynamically -->
+  </div>
 
   <script>
     /**
      * =========================================================================
-     * Family Study Hub · 家庭學習中心
-     * Root Homepage: https://icaruschung.github.io/
-     * Features:
-     *   - Top Growth Mindset Wisdom Banner with random initial selection & non-repeating shuffle
-     *   - Live GitHub API auto-discovery for:
-     *       1) Celine · 熙姸 (icaruschung/mcsps -> https://icaruschung.github.io/mcsps/<path>)
-     *       2) Lucas  · 熙雋 (icaruschung/apskt -> https://icaruschung.github.io/apskt/<path>)
-     *   - Zero sample apps, no subject classification, no subfolder root buttons
+     * Chung's Learning Hub (https://icaruschung.github.io/)
+     * - Compact zero-initial-scroll mobile & desktop landing page
+     * - Top rotating 5-motto banner starting with '對自己要有要求'
+     * - Dynamic GitHub API discovery for 'icaruschung/mcsps' (Celine) and
+     *   'icaruschung/apskt' (Lucas) — no placeholder/sample cards, no root links
+     * - Persistent Star ('⭐') pinning + newest-first version sorting
+     * - Default 2-card compact grid per section with '展開全部 ▾' toggle
      * =========================================================================
      */
 
-    const WISDOM_MESSAGES = [
-      { text: 'Work Hard, Play Hard', badge: '🏆' },
-      { text: '過程比結果重要', badge: '🌱' },
-      { text: '唔識?要試,要問', badge: '💡' },
-      { text: '態度好比結果重要', badge: '⭐' }
+    const STAR_STORAGE_KEY = 'chungs_learning_hub_stars_v1';
+    const CACHE_STORAGE_KEY = 'chungs_learning_hub_repo_cache_v1';
+
+    // Exact 5 Mottos starting with '對自己要有要求'
+    const MOTTOS = [
+      { text: '對自己要有要求', sub: '高標準、肯堅持，每天進步一點點' },
+      { text: 'Work Hard, Play Hard', sub: '專心溫習全力以赴，盡情玩樂放鬆身心' },
+      { text: '過程比結果重要', sub: '用心投入每一步，收穫就在努力之中' },
+      { text: '唔識?要試,要問', sub: '勇於嘗試、主動發問，問題自然迎刃而解' },
+      { text: '態度好比結果重要', sub: '保持積極認真的學習態度，成就更好的自己' }
     ];
 
     const REPOS = [
       {
-        id: 'celine',
+        key: 'mcsps',
         owner: 'icaruschung',
         repo: 'mcsps',
-        baseUrl: 'https://icaruschung.github.io/mcsps/',
-        themeClass: 'theme-celine',
-        childTitle: 'Celine · 熙姸',
-        schoolBadge: 'MCSPS 瑪利諾修院學校小學部',
-        cacheKey: 'fsh_real_files_mcsps_v5'
+        student: 'Celine',
+        title: 'Celine — mcsps',
+        theme: 'sky'
       },
       {
-        id: 'lucas',
+        key: 'apskt',
         owner: 'icaruschung',
         repo: 'apskt',
-        baseUrl: 'https://icaruschung.github.io/apskt/',
-        themeClass: 'theme-lucas',
-        childTitle: 'Lucas · 熙雋',
-        schoolBadge: 'APSKT 九龍塘宣道小學',
-        cacheKey: 'fsh_real_files_apskt_v5'
+        student: 'Lucas',
+        title: 'Lucas — apskt',
+        theme: 'crimson'
       }
     ];
-
-    const STORAGE_KEYS = {
-      PINNED: 'fsh_pinned_app_ids_v5'
-    };
-
-    const COLLAPSE_THRESHOLD = 4;
 
     function safeGetJSON(key, fallback) {
       try {
@@ -862,605 +120,622 @@
       }
     }
 
-    function safeSetJSON(key, val) {
+    function safeSetJSON(key, value) {
       try {
-        localStorage.setItem(key, JSON.stringify(val));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (e) {}
     }
 
-    function getRandomWisdomIndex(excludeIndex = -1) {
-      if (WISDOM_MESSAGES.length <= 1) return 0;
-      let idx = Math.floor(Math.random() * WISDOM_MESSAGES.length);
-      while (idx === excludeIndex) {
-        idx = Math.floor(Math.random() * WISDOM_MESSAGES.length);
-      }
-      return idx;
-    }
+    const cachedRepos = safeGetJSON(CACHE_STORAGE_KEY, { mcsps: [], apskt: [] });
 
     const state = {
-      wisdomIndex: getRandomWisdomIndex(-1),
-      activeChild: 'all',        // 'all' | 'celine' | 'lucas'
+      mottoIndex: 0, // Always starts on '對自己要有要求'
+      mottoAutoRotate: false,
+      filterTab: 'all', // 'all' | 'mcsps' | 'apskt'
+      searchOpen: false,
       searchQuery: '',
-      isRefreshing: false,
-      lastSynced: '',
-      expandedSections: {
-        celine: false,
-        lucas: false
+      stars: new Set(safeGetJSON(STAR_STORAGE_KEY, [])),
+      apps: {
+        mcsps: Array.isArray(cachedRepos.mcsps) ? cachedRepos.mcsps : [],
+        apskt: Array.isArray(cachedRepos.apskt) ? cachedRepos.apskt : []
       },
-      pinnedSet: new Set(safeGetJSON(STORAGE_KEYS.PINNED, [])),
-      repoStates: {
-        celine: { files: [], status: 'loading' }, // 'loading' | 'live' | 'cache' | 'empty'
-        lucas: { files: [], status: 'loading' }
+      loading: {
+        mcsps: true,
+        apskt: true
       },
-      toastMsg: ''
+      errors: {
+        mcsps: '',
+        apskt: ''
+      },
+      expanded: {
+        mcsps: false,
+        apskt: false
+      }
     };
 
-    let toastTimer = null;
+    let autoRotateTimer = null;
 
-    function showToast(msg, duration = 1900) {
-      state.toastMsg = msg;
-      const el = document.getElementById('fsh-toast');
-      if (el) {
-        el.textContent = msg;
-        el.classList.remove('hidden');
+    function saveStars() {
+      safeSetJSON(STAR_STORAGE_KEY, Array.from(state.stars));
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. MOTTO CYCLING LOGIC (Non-repeating random + optional auto-rotate)
+    // -------------------------------------------------------------------------
+    function nextMotto() {
+      if (MOTTOS.length <= 1) return;
+      let nextIdx = state.mottoIndex;
+      while (nextIdx === state.mottoIndex) {
+        nextIdx = Math.floor(Math.random() * MOTTOS.length);
       }
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        state.toastMsg = '';
-        const t = document.getElementById('fsh-toast');
-        if (t) t.classList.add('hidden');
-      }, duration);
+      state.mottoIndex = nextIdx;
+      render();
     }
 
-    // -------------------------------------------------------------------------
-    // 1. CUSTOM INLINE CHARACTER SVGS (CINNAMOROLL FOR CELINE, SPIDER-MAN FOR LUCAS)
-    // -------------------------------------------------------------------------
-    function renderCinnamorollSvg(width = 34, height = 26) {
-      return `
-        <svg width="${width}" height="${height}" viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Long Floppy Puppy Ears -->
-          <path d="M28 35C14 31 3 36 2 47C1 55 12 58 23 51C27 48 29 41 30 37" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M68 35C82 31 93 36 94 47C95 55 84 58 73 51C69 48 67 41 66 37" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Chubby White Puppy Head -->
-          <ellipse cx="48" cy="38" rx="22" ry="18.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.6"/>
-          <!-- Bright Sky-Blue Eyes with Catchlights -->
-          <ellipse cx="39.5" cy="37.5" rx="2.9" ry="3.8" fill="#0284C7"/>
-          <circle cx="38.6" cy="36.2" r="1.05" fill="#FFFFFF"/>
-          <ellipse cx="56.5" cy="37.5" rx="2.9" ry="3.8" fill="#0284C7"/>
-          <circle cx="55.6" cy="36.2" r="1.05" fill="#FFFFFF"/>
-          <!-- Pink Rosy Cheeks -->
-          <ellipse cx="33.5" cy="43.5" rx="4.2" ry="2.5" fill="#FF85B3" fill-opacity="0.85"/>
-          <ellipse cx="62.5" cy="43.5" rx="4.2" ry="2.5" fill="#FF85B3" fill-opacity="0.85"/>
-          <!-- Gentle W Smile -->
-          <path d="M43.5 42.5C45 45 46.8 45 48 42.5C49.2 45 51 45 52.5 42.5" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      `;
-    }
-
-    function renderSpiderManSvg(width = 28, height = 28) {
-      return `
-        <svg width="${width}" height="${height}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 7C18.5 7 10 17.5 10 31.5C10 46 20 57 32 57C44 57 54 46 54 31.5C54 17.5 45.5 7 32 7Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
-          <path d="M32 7V57M10 31.5H54M16 15L48 48M48 15L16 48" stroke="#7F1D1D" stroke-width="1.5" stroke-opacity="0.55"/>
-          <path d="M15 26C19.5 25 25.5 28.5 28.5 34.5C24.5 38 17.5 37.5 14.5 32.5C13.8 30 14 27.5 15 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M49 26C44.5 25 38.5 28.5 35.5 34.5C39.5 38 46.5 37.5 49.5 32.5C50.2 30 50 27.5 49 26Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
-        </svg>
-      `;
-    }
-
-    function renderChildAvatarSvg(repoId, size = 'card') {
-      if (repoId === 'celine') {
-        return size === 'header' ? renderCinnamorollSvg(36, 28) : renderCinnamorollSvg(32, 24);
+    function selectMotto(idx) {
+      if (idx >= 0 && idx < MOTTOS.length) {
+        state.mottoIndex = idx;
+        render();
       }
-      return size === 'header' ? renderSpiderManSvg(30, 30) : renderSpiderManSvg(26, 26);
+    }
+
+    function toggleAutoRotate() {
+      state.mottoAutoRotate = !state.mottoAutoRotate;
+      clearInterval(autoRotateTimer);
+      autoRotateTimer = null;
+      if (state.mottoAutoRotate) {
+        autoRotateTimer = setInterval(() => {
+          nextMotto();
+        }, 6500);
+      }
+      render();
     }
 
     // -------------------------------------------------------------------------
-    // 2. FILE METADATA PARSING & SMART SORTING (NO SUBJECT CLASSIFICATION)
+    // 2. GITHUB API DYNAMIC DISCOVERY (Only real .html webapps, no root links)
     // -------------------------------------------------------------------------
-    function isValidAppHtml(path) {
-      if (!path || typeof path !== 'string') return false;
-      const lower = path.toLowerCase();
-      if (!lower.endsWith('.html')) return false;
-      if (lower === 'index.html' || lower.endsWith('/index.html')) return false;
-      return true;
-    }
+    function formatAppDisplay(filename, repoKey) {
+      const base = filename.replace(/\.html$/i, '');
+      // Extract version tag like v23, v21, v3
+      const verMatch = base.match(/(?:^|[_\-\s])(v\d+(?:\.\d+)?)(?:$|[_\-\s])/i);
+      const version = verMatch ? verMatch[1].toLowerCase() : '';
 
-    function parseAppMetadata(repoCfg, filePath) {
-      const cleanPath = String(filePath || '').replace(/^\/+/, '');
-      const fileName = cleanPath.split('/').pop();
-      const folderPath = cleanPath.includes('/')
-        ? cleanPath.substring(0, cleanPath.lastIndexOf('/'))
-        : '';
-      const appId = `${repoCfg.id}:${cleanPath}`;
-
-      // Extract optional version tag (e.g., v16, v2.1)
-      const verMatch = fileName.match(/(?:^|[_-])(v\d+(?:\.\d+)?)(?:[_.-]|$)/i);
-      const versionLabel = verMatch ? verMatch[1].toLowerCase() : '';
-      const versionNum = verMatch ? parseFloat(verMatch[1].replace(/^v/i, '')) : 0;
-
-      // Extract optional date tag (e.g., 20261202 or 2026-12-02)
-      const dateMatch = fileName.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})/);
-      const dateLabel = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : '';
-      const dateNum = dateMatch ? parseInt(`${dateMatch[1]}${dateMatch[2]}${dateMatch[3]}`, 10) : 0;
-
-      // Clean human-readable title
-      const displayTitle = fileName
-        .replace(/\.html$/i, '')
+      // Clean readable label from filename
+      let clean = base
         .replace(/[_-]+/g, ' ')
+        .replace(/\b(mcsps|apskt|hk|edb)\b/gi, '')
         .replace(/\s+/g, ' ')
         .trim();
 
-      // Direct individual .html file URL
-      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
-      const launchUrl = `${repoCfg.baseUrl}${encodedPath}`;
+      if (!clean) clean = base.replace(/[_-]+/g, ' ');
 
       return {
-        appId,
-        repoId: repoCfg.id,
-        path: cleanPath,
-        fileName,
-        folderPath,
-        displayTitle,
-        versionLabel,
-        versionNum,
-        dateLabel,
-        dateNum,
-        launchUrl
+        id: `${repoKey}/${filename}`,
+        repoKey,
+        filename,
+        label: clean,
+        version,
+        url: `https://icaruschung.github.io/${repoKey}/${encodeURIComponent(filename)}`
       };
     }
 
-    function compareApps(a, b) {
-      // 1. Pinned / Starred apps always first
-      const aPin = state.pinnedSet.has(a.appId) ? 1 : 0;
-      const bPin = state.pinnedSet.has(b.appId) ? 1 : 0;
-      if (aPin !== bPin) return bPin - aPin;
-
-      // 2. Newest date inferred from filename (YYYYMMDD)
-      if (a.dateNum !== b.dateNum) return b.dateNum - a.dateNum;
-
-      // 3. Highest version inferred from filename (v16 > v15)
-      if (a.versionNum !== b.versionNum) return b.versionNum - a.versionNum;
-
-      // 4. Natural descending filename fallback
-      return b.fileName.localeCompare(a.fileName, undefined, { numeric: true, sensitivity: 'base' });
+    function extractVersionNumber(filename) {
+      const m = filename.match(/(?:^|[_\-\s])v(\d+(?:\.\d+)?)(?:$|[_\-\s.])/i);
+      return m ? parseFloat(m[1]) : -1;
     }
 
-    // -------------------------------------------------------------------------
-    // 3. LIVE GITHUB API DISCOVERY (ZERO SAMPLE APPS)
-    // -------------------------------------------------------------------------
-    async function fetchRepoHtmlPaths(owner, repo) {
-      // Primary: Git Trees API recursive=1 on main, then master
-      const branches = ['main', 'master'];
-      for (const branch of branches) {
-        try {
-          const treeUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-          const res = await fetch(treeUrl, {
-            headers: { 'Accept': 'application/vnd.github+json' }
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const tree = Array.isArray(data.tree) ? data.tree : [];
-            return tree
-              .filter(node => node && node.type === 'blob' && isValidAppHtml(node.path))
-              .map(node => node.path);
-          }
-        } catch (e) {
-          // Try next branch
-        }
-      }
+    function sortApps(list) {
+      return [...list].sort((a, b) => {
+        const aStar = state.stars.has(a.id) ? 1 : 0;
+        const bStar = state.stars.has(b.id) ? 1 : 0;
+        if (aStar !== bStar) return bStar - aStar;
 
-      // Fallback: Contents API for root folder
-      const contentsUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`;
-      const cRes = await fetch(contentsUrl, {
-        headers: { 'Accept': 'application/vnd.github+json' }
+        const aVer = extractVersionNumber(a.filename);
+        const bVer = extractVersionNumber(b.filename);
+        if (aVer !== bVer) return bVer - aVer;
+
+        return b.filename.localeCompare(a.filename, 'zh-HK');
       });
-      if (!cRes.ok) {
-        throw new Error(`GitHub API HTTP ${cRes.status}`);
-      }
-      const items = await cRes.json();
-      if (!Array.isArray(items)) return [];
-      return items
-        .filter(item => item && item.type === 'file' && isValidAppHtml(item.path || item.name))
-        .map(item => item.path || item.name);
     }
 
-    async function scanRepo(repoCfg, manualRefresh) {
-      // Hydrate real offline cache first if available
-      const cached = safeGetJSON(repoCfg.cacheKey, null);
-      if (cached && cached.repo === `${repoCfg.owner}/${repoCfg.repo}` && Array.isArray(cached.paths) && cached.paths.length > 0) {
-        state.repoStates[repoCfg.id] = {
-          files: cached.paths.map(p => parseAppMetadata(repoCfg, p)),
-          status: 'cache'
-        };
-        if (!manualRefresh) render();
-      }
+    async function fetchRepoWebapps(repoCfg) {
+      const { key, owner, repo } = repoCfg;
+      state.loading[key] = true;
+      state.errors[key] = '';
+      render();
 
       try {
-        const rawPaths = await fetchRepoHtmlPaths(repoCfg.owner, repoCfg.repo);
-        const uniquePaths = Array.from(new Set(rawPaths.filter(isValidAppHtml)));
-
-        // Save ONLY real discovered file paths
-        safeSetJSON(repoCfg.cacheKey, {
-          repo: `${repoCfg.owner}/${repoCfg.repo}`,
-          paths: uniquePaths
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
         });
 
-        state.repoStates[repoCfg.id] = {
-          files: uniquePaths.map(p => parseAppMetadata(repoCfg, p)),
-          status: uniquePaths.length > 0 ? 'live' : 'empty'
-        };
-      } catch (err) {
-        // Keep real cache if present; never invent sample apps
-        const existing = state.repoStates[repoCfg.id].files;
-        if (existing.length > 0) {
-          state.repoStates[repoCfg.id].status = 'cache';
-        } else {
-          state.repoStates[repoCfg.id] = {
-            files: [],
-            status: 'empty'
-          };
+        if (!res.ok) {
+          throw new Error(`GitHub API (${res.status})`);
         }
+
+        const items = await res.json();
+        if (!Array.isArray(items)) {
+          throw new Error('Invalid repository response');
+        }
+
+        // Only include actual .html files (strictly exclude index.html if present or directories)
+        const htmlApps = items
+          .filter(item =>
+            item &&
+            item.type === 'file' &&
+            /\.html$/i.test(item.name) &&
+            item.name.toLowerCase() !== 'index.html'
+          )
+          .map(item => formatAppDisplay(item.name, key));
+
+        state.apps[key] = htmlApps;
+        safeSetJSON(CACHE_STORAGE_KEY, state.apps);
+      } catch (err) {
+        // Keep cached items if rate-limited/offline, otherwise show concise status
+        if (!state.apps[key] || state.apps[key].length === 0) {
+          state.errors[key] = '未能連線至 GitHub 讀取清單，請按右上角重新整理';
+        }
+      } finally {
+        state.loading[key] = false;
+        render();
       }
     }
 
-    async function scanAllRepos(manualRefresh = false) {
-      state.isRefreshing = true;
-      render();
-
-      await Promise.all(REPOS.map(cfg => scanRepo(cfg, manualRefresh)));
-
-      state.lastSynced = new Date().toLocaleTimeString('zh-HK', {
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-      state.isRefreshing = false;
-      render();
-
-      if (manualRefresh) {
-        const cCount = state.repoStates.celine.files.length;
-        const lCount = state.repoStates.lucas.files.length;
-        showToast(`✅ 已同步：Celine (${cCount}) · Lucas (${lCount})`);
-      }
+    function refreshAllRepos() {
+      REPOS.forEach(r => fetchRepoWebapps(r));
     }
 
     // -------------------------------------------------------------------------
-    // 4. FILTERING & SORTING HELPERS
+    // 3. CUSTOM INLINE SVGS (Cinnamoroll for Celine, Spider-Man for Lucas)
     // -------------------------------------------------------------------------
-    function getFilteredAppsForRepo(repoId) {
-      const allFiles = state.repoStates[repoId].files || [];
-      const q = state.searchQuery.trim().toLowerCase();
+    function renderCinnamorollIcon() {
+      return `
+        <svg class="w-10 h-7 shrink-0 animate-float" viewBox="0 0 88 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M26 28C15 26 4 30 3 38C2 44 11 46 21 41C25 38 27 33 28 30" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M62 28C73 26 84 30 85 38C86 44 77 46 67 41C63 38 61 33 60 30" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="44" cy="31" rx="19" ry="15.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6"/>
+          <path d="M56 14L50 18.5L56 22L58 17.5L56 14Z" fill="#38bdf8"/>
+          <path d="M62 15L58 17.5L60.5 22L65 19.5L62 15Z" fill="#38bdf8"/>
+          <circle cx="58.5" cy="18" r="2.2" fill="#0284c7"/>
+          <ellipse cx="37" cy="31" rx="2.3" ry="3.1" fill="#38bdf8"/>
+          <ellipse cx="51" cy="31" rx="2.3" ry="3.1" fill="#38bdf8"/>
+          <ellipse cx="32" cy="35.5" rx="3.3" ry="2" fill="#f472b6" fill-opacity="0.75"/>
+          <ellipse cx="56" cy="35.5" rx="3.3" ry="2" fill="#f472b6" fill-opacity="0.75"/>
+          <path d="M40.5 34.5C41.5 36.2 43 36.2 44 34.5C45 36.2 46.5 36.2 47.5 34.5" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
 
-      return allFiles
-        .filter(app => {
-          if (!q) return true;
-          return (
-            app.displayTitle.toLowerCase().includes(q) ||
-            app.fileName.toLowerCase().includes(q) ||
-            app.dateLabel.includes(q) ||
-            app.versionLabel.includes(q)
-          );
-        })
-        .sort(compareApps);
+    function renderSpiderManIcon() {
+      return `
+        <svg class="w-8 h-8 shrink-0 animate-float" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="32" rx="21" ry="25" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+          <!-- Web Lines -->
+          <path d="M32 7V57M11 32H53M17 15L47 49M47 15L17 49" stroke="#7f1d1d" stroke-width="1.4" stroke-opacity="0.65"/>
+          <ellipse cx="32" cy="32" rx="13" ry="16" stroke="#7f1d1d" stroke-width="1.2" stroke-opacity="0.55"/>
+          <!-- Expressive Spider-Man Eyes -->
+          <path d="M16 28C18 22 26 23 29 30C25 34 18 33 16 28Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M48 28C46 22 38 23 35 30C39 34 46 33 48 28Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      `;
     }
 
     // -------------------------------------------------------------------------
-    // 5. RENDER COMPONENTS
+    // 4. UI SECTIONS (Top Motto Banner + Compact Header + 2-Col Repo Sections)
     // -------------------------------------------------------------------------
-    function renderWisdomBanner() {
-      const current = WISDOM_MESSAGES[state.wisdomIndex] || WISDOM_MESSAGES[0];
-      const dotsHtml = WISDOM_MESSAGES.map((_, idx) =>
-        `<span class="wisdom-dot ${idx === state.wisdomIndex ? 'active' : ''}"></span>`
-      ).join('');
+    function renderMottoBanner() {
+      const current = MOTTOS[state.mottoIndex] || MOTTOS[0];
+      const dotsHTML = MOTTOS.map((_, i) => `
+        <button
+          type="button"
+          data-action="select-motto"
+          data-index="${i}"
+          aria-label="格言 ${i + 1}"
+          class="h-1.5 rounded-full transition-all ${
+            i === state.mottoIndex ? 'w-5 bg-amber-300' : 'w-1.5 bg-white/40 hover:bg-white/70'
+          }"
+        ></button>
+      `).join('');
 
       return `
-        <section class="wisdom-banner-wrap" aria-label="每日成長金句">
-          <div class="wisdom-card" data-action="next-wisdom" role="button" tabindex="0" title="點擊切換下一句金句">
-            <div class="wisdom-top-row">
-              <span class="wisdom-tag">
-                <span>🌟</span>
-                <span>TODAY'S MOTTO · 每日金句</span>
+        <section class="relative rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white p-3 sm:p-3.5 shadow-md overflow-hidden shrink-0">
+          <!-- Subtle decorative glow -->
+          <div class="absolute -right-6 -top-8 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black tracking-wide">
+                ✨ 學習格言 ${state.mottoIndex + 1}/${MOTTOS.length}
               </span>
+              <div class="flex items-center gap-1 ml-1">
+                ${dotsHTML}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                class="wisdom-swap-btn"
-                data-action="next-wisdom"
-                aria-label="換一句金句"
+                data-action="toggle-auto-motto"
+                class="px-2 py-1 rounded-xl text-[10.5px] font-extrabold border transition-all ${
+                  state.mottoAutoRotate
+                    ? 'bg-amber-300 text-slate-900 border-amber-200'
+                    : 'bg-white/15 hover:bg-white/25 text-white border-white/25'
+                }"
               >
-                <span>✨ 換一句</span>
+                <span>${state.mottoAutoRotate ? '⏸ 自動中' : '▶ 自動'}</span>
+              </button>
+              <button
+                type="button"
+                data-action="next-motto"
+                class="px-2.5 py-1 rounded-xl bg-white text-blue-700 hover:bg-blue-50 active:scale-95 font-black text-[11px] shadow-2xs"
+              >
+                <span>↻ 換一句</span>
               </button>
             </div>
+          </div>
 
-            <div class="wisdom-main-row">
-              <div class="wisdom-trophy-badge" aria-hidden="true">${current.badge}</div>
-              <p class="wisdom-quote-text">${current.text}</p>
+          <div
+            data-action="next-motto"
+            title="點擊切換下一句格言"
+            class="relative z-10 mt-2 cursor-pointer select-none motto-animate"
+          >
+            <div class="text-lg sm:text-xl font-black tracking-tight leading-snug text-white drop-shadow-2xs">
+              「${current.text}」
             </div>
-
-            <div class="wisdom-bottom-row">
-              <div class="wisdom-dots" aria-hidden="true">${dotsHtml}</div>
-              <span class="wisdom-counter">${state.wisdomIndex + 1} / ${WISDOM_MESSAGES.length}</span>
+            <div class="text-[11px] font-semibold text-sky-100 mt-0.5 truncate">
+              ${current.sub}
             </div>
           </div>
         </section>
       `;
     }
 
-    function renderAppCard(app) {
-      const isPinned = state.pinnedSet.has(app.appId);
-      const hasMetaBadges = Boolean(app.versionLabel || app.dateLabel || app.folderPath);
+    function renderHeaderBar() {
+      const tabs = [
+        { id: 'all', label: '全部' },
+        { id: 'mcsps', label: 'Celine · mcsps' },
+        { id: 'apskt', label: 'Lucas · apskt' }
+      ];
+
+      const tabsHTML = tabs.map(t => {
+        const active = state.filterTab === t.id;
+        return `
+          <button
+            type="button"
+            data-action="set-filter"
+            data-tab="${t.id}"
+            class="px-2.5 py-1.5 rounded-xl text-[11px] font-black transition-all ${
+              active
+                ? 'bg-slate-900 text-white shadow-2xs'
+                : 'bg-slate-100 hover:bg-slate-200/80 text-slate-600'
+            }"
+          >
+            <span>${t.label}</span>
+          </button>
+        `;
+      }).join('');
 
       return `
-        <article class="app-card ${isPinned ? 'is-pinned' : ''}">
-          <a href="${app.launchUrl}" class="card-launch-link">
-            <div class="app-avatar" aria-hidden="true">
-              ${renderChildAvatarSvg(app.repoId, 'card')}
+        <header class="shrink-0 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black text-sm flex items-center justify-center shadow-2xs shrink-0">
+                📚
+              </div>
+              <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight truncate">
+                Chung's Learning Hub
+              </h1>
             </div>
-            <div class="card-info">
-              ${hasMetaBadges ? `
-                <div class="meta-badges">
-                  ${app.versionLabel ? `<span class="badge badge-ver">${app.versionLabel}</span>` : ''}
-                  ${app.dateLabel ? `<span class="badge badge-date">${app.dateLabel}</span>` : ''}
-                  ${app.folderPath ? `<span class="badge badge-folder">📁 ${app.folderPath}</span>` : ''}
-                </div>
-              ` : ''}
-              <h3 class="app-title">${app.displayTitle}</h3>
-              <div class="app-filename" title="${app.path}">${app.fileName}</div>
-            </div>
-          </a>
 
-          <div class="card-right-actions">
-            <button
-              type="button"
-              class="pin-btn ${isPinned ? 'pinned' : ''}"
-              data-action="toggle-pin"
-              data-app-id="${app.appId}"
-              title="${isPinned ? '取消置頂' : '置頂常用'}"
-              aria-label="${isPinned ? '取消置頂' : '置頂常用'}"
-            >
-              <span>${isPinned ? '⭐' : '☆'}</span>
-            </button>
-            <a href="${app.launchUrl}" class="go-chip" aria-label="開啟 ${app.displayTitle}">
-              <span>開始 ➔</span>
-            </a>
+            <div class="flex items-center gap-1 flex-wrap">
+              ${tabsHTML}
+              <button
+                type="button"
+                data-action="toggle-search"
+                aria-label="搜尋練習"
+                class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-black transition-all ${
+                  state.searchOpen || state.searchQuery
+                    ? 'bg-sky-100 border-sky-300 text-sky-700'
+                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                }"
+              >
+                <span>🔍</span>
+              </button>
+              <button
+                type="button"
+                data-action="refresh-repos"
+                aria-label="重新整理清單"
+                class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 flex items-center justify-center text-xs font-black"
+              >
+                <span>🔄</span>
+              </button>
+            </div>
           </div>
-        </article>
+
+          ${state.searchOpen ? `
+            <div class="flex items-center gap-2 bg-slate-100/90 px-3 py-1.5 rounded-2xl border border-slate-200">
+              <span class="text-xs text-slate-400">🔍</span>
+              <input
+                id="hub-search-input"
+                type="text"
+                value="${escapeHtml(state.searchQuery)}"
+                placeholder="輸入關鍵字或版本號搜尋 (例如 v23、默書、Math)..."
+                class="w-full bg-transparent text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none"
+              />
+              ${state.searchQuery ? `
+                <button
+                  type="button"
+                  data-action="clear-search"
+                  class="text-[11px] font-black text-slate-500 hover:text-slate-800 px-1.5"
+                >
+                  <span>✕</span>
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </header>
       `;
     }
 
-    function renderStudentSection(repoCfg) {
-      const repoState = state.repoStates[repoCfg.id];
-      const filteredApps = getFilteredAppsForRepo(repoCfg.id);
-      const totalRepoCount = repoState.files.length;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-      // Collapsible drawer when viewing 'All', no active search query, and > 4 apps
-      const hasSearch = state.searchQuery.trim() !== '';
-      const canCollapse = state.activeChild === 'all' && !hasSearch && filteredApps.length > COLLAPSE_THRESHOLD;
-      const isExpanded = Boolean(state.expandedSections[repoCfg.id]);
-      const visibleApps = (canCollapse && !isExpanded)
-        ? filteredApps.slice(0, COLLAPSE_THRESHOLD)
-        : filteredApps;
+    function renderRepoSection(repoCfg) {
+      const { key, title, theme } = repoCfg;
+      const isSky = theme === 'sky';
+      const isLoading = state.loading[key];
+      const errorMsg = state.errors[key];
+      const rawApps = state.apps[key] || [];
+      const sortedApps = sortApps(rawApps);
 
-      let bodyHtml = '';
-      if (repoState.status === 'loading' && totalRepoCount === 0) {
-        bodyHtml = `
-          <div class="empty-box">
-            <div class="empty-title">Loading apps…</div>
-            <div class="empty-sub">正在掃描 ${repoCfg.owner}/${repoCfg.repo} 內的練習網頁…</div>
+      const q = state.searchQuery.trim().toLowerCase();
+      const filteredApps = q
+        ? sortedApps.filter(a =>
+            a.filename.toLowerCase().includes(q) ||
+            a.label.toLowerCase().includes(q) ||
+            a.version.toLowerCase().includes(q)
+          )
+        : sortedApps;
+
+      const isExpanded = state.expanded[key] || Boolean(q) || state.filterTab === key;
+      const visibleApps = isExpanded ? filteredApps : filteredApps.slice(0, 2);
+      const hiddenCount = Math.max(0, filteredApps.length - visibleApps.length);
+
+      const sectionStyle = isSky
+        ? 'bg-[#f0f9ff]/90 border-[#bae6fd]'
+        : 'bg-[#fff1f2]/85 border-[#fecdd3]';
+
+      const badgeStyle = isSky
+        ? 'bg-sky-500 text-white'
+        : 'bg-rose-600 text-white';
+
+      const cardAccent = isSky
+        ? 'border-[#bae6fd] hover:border-sky-400'
+        : 'border-[#fecdd3] hover:border-rose-400';
+
+      const openBtnStyle = isSky
+        ? 'bg-sky-500 hover:bg-sky-600 text-white'
+        : 'bg-rose-600 hover:bg-rose-700 text-white';
+
+      let bodyHTML = '';
+
+      if (isLoading && filteredApps.length === 0) {
+        bodyHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="h-[68px] rounded-2xl bg-white/70 border border-slate-200/70 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
+              正在讀取清單…
+            </div>
+            <div class="h-[68px] rounded-2xl bg-white/70 border border-slate-200/70 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
+              正在讀取清單…
+            </div>
           </div>
         `;
-      } else if (totalRepoCount === 0) {
-        bodyHtml = `
-          <div class="empty-box">
-            <div class="empty-title">No apps found</div>
-            <div class="empty-sub">${repoCfg.owner}/${repoCfg.repo} 目前未有練習網頁 (.html)</div>
+      } else if (errorMsg && filteredApps.length === 0) {
+        bodyHTML = `
+          <div class="rounded-2xl bg-white/90 border border-slate-200 p-3 text-center text-xs font-bold text-slate-600">
+            ${errorMsg}
           </div>
         `;
       } else if (filteredApps.length === 0) {
-        bodyHtml = `
-          <div class="empty-box">
-            <div class="empty-title">No matching apps</div>
-            <div class="empty-sub">沒有符合「${state.searchQuery}」的練習網頁</div>
+        bodyHTML = `
+          <div class="rounded-2xl bg-white/90 border border-slate-200 p-3 text-center text-xs font-bold text-slate-500">
+            ${q ? `找不到符合「${escapeHtml(state.searchQuery)}」的練習程式` : '此資料夾暫時未有已發佈的網頁程式'}
           </div>
         `;
       } else {
-        bodyHtml = `
-          ${visibleApps.map(renderAppCard).join('')}
-          ${canCollapse ? `
-            <button
-              type="button"
-              class="expand-toggle-btn"
-              data-action="toggle-expand"
-              data-repo-id="${repoCfg.id}"
-            >
-              <span>${isExpanded ? 'Collapse ▴' : `Show all ${filteredApps.length} apps ▾`}</span>
-            </button>
-          ` : ''}
+        bodyHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            ${visibleApps.map(app => {
+              const isStarred = state.stars.has(app.id);
+              return `
+                <div class="bg-white rounded-2xl p-2.5 border ${cardAccent} shadow-2xs transition-all flex flex-col justify-between gap-2 min-w-0">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        ${app.version ? `<span class="px-1.5 py-0.5 rounded-md ${badgeStyle} text-[9.5px] font-black leading-none">${escapeHtml(app.version)}</span>` : ''}
+                        <span class="text-[10px] font-bold text-slate-400 truncate">${escapeHtml(app.filename)}</span>
+                      </div>
+                      <div class="text-xs sm:text-[13px] font-black text-slate-900 leading-snug mt-1 line-clamp-1" title="${escapeHtml(app.filename)}">
+                        ${escapeHtml(app.label)}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      data-action="toggle-star"
+                      data-id="${escapeHtml(app.id)}"
+                      aria-label="置頂收藏"
+                      class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs shrink-0 active:scale-90 transition-all ${
+                        isStarred
+                          ? 'bg-amber-50 border-amber-300 text-amber-500'
+                          : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-500'
+                      }"
+                    >
+                      <span>${isStarred ? '⭐' : '☆'}</span>
+                    </button>
+                  </div>
+
+                  <a
+                    href="${app.url}"
+                    class="w-full py-1.5 px-2.5 rounded-xl ${openBtnStyle} font-black text-[11px] text-center shadow-2xs active:scale-[0.98] transition-all block"
+                  >
+                    開始練習 ▶
+                  </a>
+                </div>
+              `;
+            }).join('')}
+          </div>
         `;
       }
 
-      const countBadgeText = hasSearch
-        ? `${filteredApps.length} / ${totalRepoCount} 個`
-        : `${totalRepoCount} 個網頁`;
-
       return `
-        <section class="student-section ${repoCfg.themeClass}" aria-label="${repoCfg.childTitle}">
-          <div class="section-header">
-            <div class="section-identity">
-              <div class="mascot-avatar">
-                ${renderChildAvatarSvg(repoCfg.id, 'header')}
-              </div>
-              <div>
-                <h2 class="student-title">${repoCfg.childTitle}</h2>
-                <span class="school-badge">${repoCfg.schoolBadge}</span>
-              </div>
-            </div>
-            <span class="count-pill">
-              <span>${repoState.status === 'cache' ? '⚡' : '📚'}</span>
-              <span>${countBadgeText}</span>
-            </span>
-          </div>
-
-          <div class="cards-list">
-            ${bodyHtml}
-          </div>
-        </section>
-      `;
-    }
-
-    function render() {
-      const root = document.getElementById('app');
-      if (!root) return;
-
-      const celineTotal = state.repoStates.celine.files.length;
-      const lucasTotal = state.repoStates.lucas.files.length;
-      const grandTotal = celineTotal + lucasTotal;
-
-      const sectionsToRender = REPOS.filter(cfg =>
-        state.activeChild === 'all' || state.activeChild === cfg.id
-      );
-
-      root.innerHTML = `
-        ${renderWisdomBanner()}
-
-        <header class="sticky-top">
-          <div class="header-bar">
-            <div class="brand-group">
-              <div class="brand-icon" aria-hidden="true">📚</div>
-              <div style="min-width:0;">
-                <h1 class="brand-title">Family Study Hub · 家庭學習中心</h1>
-                <div class="brand-meta">
-                  ${state.lastSynced ? `已同步 ${state.lastSynced} · 共 ${grandTotal} 個練習` : '自動偵測 GitHub 練習網頁'}
+        <section class="rounded-3xl p-3 border ${sectionStyle} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${isSky ? renderCinnamorollIcon() : renderSpiderManIcon()}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h2 class="text-sm sm:text-[15px] font-black text-slate-900 truncate">${title}</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 text-[10px] font-black shrink-0">
+                    ${filteredApps.length} 個程式
+                  </span>
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              class="refresh-btn ${state.isRefreshing ? 'spinning' : ''}"
-              data-action="refresh"
-              title="重新整理清單"
-              aria-label="重新整理清單"
-            >
-              <span>🔄</span>
-            </button>
-          </div>
-
-          <!-- Instant Keyword Search -->
-          <div class="search-wrap">
-            <input
-              type="search"
-              class="search-input"
-              data-action="search"
-              value="${state.searchQuery}"
-              placeholder="🔍 搜尋標題或檔名…"
-              aria-label="搜尋練習網頁"
-            />
-            ${state.searchQuery ? `
-              <button type="button" class="clear-search-btn" data-action="clear-search" aria-label="清除搜尋">
-                <span>✕</span>
+            ${filteredApps.length > 2 && state.filterTab === 'all' && !q ? `
+              <button
+                type="button"
+                data-action="toggle-expand"
+                data-repo="${key}"
+                class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-black text-[11px] shrink-0 active:scale-95"
+              >
+                <span>${isExpanded ? '收起 ▴' : `展開全部 (${hiddenCount}+) ▾`}</span>
               </button>
             ` : ''}
           </div>
 
-          <!-- Child Switcher Tabs -->
-          <div class="child-tabs" role="tablist" aria-label="選擇小朋友">
-            <button
-              type="button"
-              class="child-tab ${state.activeChild === 'all' ? 'active-all' : ''}"
-              data-action="set-child"
-              data-child="all"
-            >
-              <span>All (${grandTotal})</span>
-            </button>
-            <button
-              type="button"
-              class="child-tab ${state.activeChild === 'celine' ? 'active-celine' : ''}"
-              data-action="set-child"
-              data-child="celine"
-            >
-              <span class="tab-icon-badge">${renderCinnamorollSvg(18, 14)}</span>
-              <span>Celine (${celineTotal})</span>
-            </button>
-            <button
-              type="button"
-              class="child-tab ${state.activeChild === 'lucas' ? 'active-lucas' : ''}"
-              data-action="set-child"
-              data-child="lucas"
-            >
-              <span class="tab-icon-badge">${renderSpiderManSvg(14, 14)}</span>
-              <span>Lucas (${lucasTotal})</span>
-            </button>
-          </div>
-        </header>
-
-        <main class="main-content">
-          ${sectionsToRender.map(renderStudentSection).join('')}
-        </main>
-
-        <footer class="hub-footer">
-          <div>點 ⭐ 可將明天測驗置頂至最上方 · 將此頁加入手機主畫面一鍵開啟</div>
-        </footer>
-
-        <div id="fsh-toast" class="toast ${state.toastMsg ? '' : 'hidden'}">
-          ${state.toastMsg || ''}
-        </div>
+          ${bodyHTML}
+        </section>
       `;
     }
 
     // -------------------------------------------------------------------------
-    // 6. UNIFIED EVENT DELEGATION
+    // 5. MASTER RENDER & EVENT DELEGATION
     // -------------------------------------------------------------------------
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      const activeFocusId = document.activeElement ? document.activeElement.id : '';
+      const selStart = activeFocusId === 'hub-search-input' ? document.activeElement.selectionStart : null;
+
+      const visibleRepos = state.filterTab === 'all'
+        ? REPOS
+        : REPOS.filter(r => r.key === state.filterTab);
+
+      app.innerHTML = `
+        <div class="space-y-2.5">
+          ${renderMottoBanner()}
+          ${renderHeaderBar()}
+          <main class="space-y-2.5">
+            ${visibleRepos.map(r => renderRepoSection(r)).join('')}
+          </main>
+        </div>
+        <footer class="text-center text-[10.5px] font-bold text-slate-400 pt-1 shrink-0">
+          Chung's Learning Hub · 點擊 ⭐ 可將常用練習置頂
+        </footer>
+      `;
+
+      if (activeFocusId === 'hub-search-input') {
+        const input = document.getElementById('hub-search-input');
+        if (input) {
+          input.focus();
+          if (selStart !== null) input.setSelectionRange(selStart, selStart);
+        }
+      }
+    }
+
     function bindEvents() {
-      document.addEventListener('click', (e) => {
-        const trigger = e.target.closest('[data-action]');
-        if (!trigger) return;
+      const app = document.getElementById('app');
+      if (!app) return;
 
-        const action = trigger.dataset.action;
+      app.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
 
-        if (action === 'next-wisdom') {
-          state.wisdomIndex = getRandomWisdomIndex(state.wisdomIndex);
-          render();
-        } else if (action === 'refresh') {
-          scanAllRepos(true);
-        } else if (action === 'set-child') {
-          const child = trigger.dataset.child;
-          if (child && state.activeChild !== child) {
-            state.activeChild = child;
+        const action = btn.dataset.action;
+
+        switch (action) {
+          case 'next-motto':
+            nextMotto();
+            break;
+
+          case 'select-motto':
+            selectMotto(Number(btn.dataset.index));
+            break;
+
+          case 'toggle-auto-motto':
+            toggleAutoRotate();
+            break;
+
+          case 'set-filter':
+            state.filterTab = btn.dataset.tab || 'all';
             render();
+            break;
+
+          case 'toggle-search':
+            state.searchOpen = !state.searchOpen;
+            if (!state.searchOpen) state.searchQuery = '';
+            render();
+            if (state.searchOpen) {
+              const input = document.getElementById('hub-search-input');
+              if (input) input.focus();
+            }
+            break;
+
+          case 'clear-search':
+            state.searchQuery = '';
+            render();
+            break;
+
+          case 'refresh-repos':
+            refreshAllRepos();
+            break;
+
+          case 'toggle-star': {
+            const id = btn.dataset.id;
+            if (!id) break;
+            if (state.stars.has(id)) {
+              state.stars.delete(id);
+            } else {
+              state.stars.add(id);
+            }
+            saveStars();
+            render();
+            break;
           }
-        } else if (action === 'toggle-pin') {
-          const appId = trigger.dataset.appId;
-          if (!appId) return;
-          if (state.pinnedSet.has(appId)) {
-            state.pinnedSet.delete(appId);
-            showToast('已取消置頂');
-          } else {
-            state.pinnedSet.add(appId);
-            showToast('⭐ 已置頂到最上方！');
+
+          case 'toggle-expand': {
+            const repoKey = btn.dataset.repo;
+            if (repoKey) {
+              state.expanded[repoKey] = !state.expanded[repoKey];
+              render();
+            }
+            break;
           }
-          safeSetJSON(STORAGE_KEYS.PINNED, Array.from(state.pinnedSet));
-          render();
-        } else if (action === 'toggle-expand') {
-          const repoId = trigger.dataset.repoId;
-          if (!repoId) return;
-          state.expandedSections[repoId] = !state.expandedSections[repoId];
-          render();
-        } else if (action === 'clear-search') {
-          state.searchQuery = '';
-          render();
         }
       });
 
-      document.addEventListener('input', (e) => {
-        const input = e.target.closest('[data-action="search"]');
-        if (!input) return;
-        state.searchQuery = input.value;
-        const caret = input.selectionStart;
-        render();
-        const nextInput = document.querySelector('[data-action="search"]');
-        if (nextInput) {
-          nextInput.focus();
-          nextInput.setSelectionRange(caret, caret);
+      app.addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'hub-search-input') {
+          state.searchQuery = e.target.value;
+          render();
         }
       });
     }
@@ -1468,7 +743,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       bindEvents();
       render();
-      scanAllRepos(false);
+      refreshAllRepos();
     });
   </script>
 </body>
