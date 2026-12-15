@@ -1,687 +1,832 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Chung's Learning Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --mcsps-primary: #0284c7;
-      --mcsps-soft: #e0f2fe;
-      --mcsps-border: #bae6fd;
-      --apskt-primary: #1d4ed8;
-      --apskt-soft: #eff6ff;
-      --apskt-border: #bfdbfe;
-      --gold: #f59e0b;
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.35;
-      padding: 8px 12px 16px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    /* 1. Top Motto Banner (Compact) */
-    .motto-banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 55%, #0ea5e9 100%);
-      color: #ffffff;
-      border-radius: 13px;
-      padding: 8px 12px;
-      box-shadow: var(--shadow);
-      margin-bottom: 8px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease;
-    }
-    .motto-banner:active { transform: scale(0.99); }
-
-    .motto-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      opacity: 0.94;
-      margin-bottom: 3px;
-    }
-
-    .motto-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .motto-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .motto-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .motto-btn.active {
-      background: #fbbf24;
-      color: #1e293b;
-      border-color: #fbbf24;
-    }
-
-    .motto-text {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-align: center;
-      padding: 1px 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .motto-dots {
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 3px;
-    }
-    .motto-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.38);
-      transition: all 0.2s ease;
-    }
-    .motto-dot.active {
-      width: 15px;
-      background: #fde047;
-    }
-
-    /* 2. Compact Hub Hero Card with Celine & Lucas Hand-in-Hand */
-    .hub-hero {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #eff6ff 100%);
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 8px 12px;
-      margin-bottom: 8px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hero-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .duo-frame {
-      width: 112px;
-      height: 64px;
-      border-radius: 11px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #e0f2fe;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .duo-frame img {
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-titles {
-      min-width: 0;
-    }
-    .hub-title {
-      font-size: 17px;
-      font-weight: 800;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 52%, #f0f9ff 100%);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #0f172a;
-      line-height: 1.2;
-    }
-    .hub-sub {
-      font-size: 11px;
-      color: #475569;
-      margin-top: 2px;
-      font-weight: 600;
+      overflow-x: hidden;
     }
 
-    .filter-tabs {
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #cbd5e1;
-      padding: 3px;
-      border-radius: 10px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #475569;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 7px;
+    button, a, [data-action] {
+      touch-action: manipulation;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.25);
+    button > *, [data-action] > * {
+      pointer-events: none;
     }
 
-    /* 3. School Sections Grid (Fits on first screen without scrolling) */
-    .sections-wrap {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+    @keyframes mottoFadeIn {
+      0%   { opacity: 0; transform: translateY(3px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    @media (min-width: 720px) {
-      .sections-wrap.two-col {
-        grid-template-columns: 1fr 1fr;
-      }
+    .motto-animate {
+      animation: mottoFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .school-section {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 9px 11px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
     }
-    .school-section.mcsps { border-top: 4px solid var(--mcsps-primary); }
-    .school-section.apskt { border-top: 4px solid var(--apskt-primary); }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
-
-    .school-identity {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .crest-badge {
-      width: 26px;
-      height: 30px;
-      flex-shrink: 0;
-    }
-
-    .school-titles h2 {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .school-titles p {
-      font-size: 10.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .section-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-
-    /* Compact 2-column app grid inside each section */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .app-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 9px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
-    }
-    .school-section.mcsps .app-card:hover {
-      background: var(--mcsps-soft);
-      border-color: var(--mcsps-border);
-    }
-    .school-section.apskt .app-card:hover {
-      background: var(--apskt-soft);
-      border-color: var(--apskt-border);
-    }
-    .app-card:active { transform: scale(0.98); }
-
-    .app-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .app-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: #0f172a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .app-meta {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .star-btn {
-      border: none;
-      background: transparent;
-      font-size: 15px;
-      line-height: 1;
-      padding: 2px;
-      cursor: pointer;
-      color: #cbd5e1;
-      flex-shrink: 0;
-    }
-    .star-btn.pinned { color: var(--gold); }
-
-    .empty-msg {
-      grid-column: 1 / -1;
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      padding: 10px 6px;
-      background: #f8fafc;
-      border-radius: 8px;
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body>
-
-  <!-- 1. Top Rotating Motto Banner -->
-  <section class="motto-banner" id="mottoBanner" title="點擊切換下一句格言">
-    <div class="motto-top-row">
-      <span class="motto-badge">✨ 每日格言 · <span id="mottoCounter">1/5</span></span>
-      <div class="motto-controls" onclick="event.stopPropagation()">
-        <button type="button" class="motto-btn" id="nextMottoBtn">↻ 換一句</button>
-        <button type="button" class="motto-btn" id="autoMottoBtn">▶ 自動</button>
-      </div>
-    </div>
-    <div class="motto-text" id="mottoText">「對自己要有要求」</div>
-    <div class="motto-dots" id="mottoDots"></div>
-  </section>
-
-  <!-- 2. Compact Hero Banner with Celine & Lucas Hand-in-Hand -->
-  <header class="hub-hero">
-    <div class="hero-left">
-      <div class="duo-frame" title="Celine (MCSPS) & Lucas (APSKT)">
-        <img
-          src="assets/celine-lucas-banner.jpg"
-          alt="Celine in MCSPS uniform and Lucas in APSKT uniform holding hands"
-          onerror="this.style.display='none'; document.getElementById('duoFallbackSvg').style.display='block';"
-        />
-        <!-- Fallback SVG: Celine (sleeveless sky-blue MCSPS dress + twin pigtails with blue bows) & Lucas (white APSKT shirt + navy tie) holding hands -->
-        <svg id="duoFallbackSvg" style="display:none;" viewBox="0 0 140 80" width="112" height="64" aria-label="Celine and Lucas holding hands">
-          <rect width="140" height="80" fill="#e0f2fe"/>
-          <!-- Celine (Left) -->
-          <circle cx="30" cy="34" r="5" fill="#292524"/>
-          <circle cx="58" cy="34" r="5" fill="#292524"/>
-          <path d="M27 29l4-2-1 4zM61 29l-4-2 1 4z" fill="#38bdf8"/>
-          <circle cx="44" cy="26" r="11" fill="#fde68a"/>
-          <path d="M33 24c2-8 20-8 22 0-4-3-18-3-22 0z" fill="#292524"/>
-          <circle cx="40.5" cy="26" r="1.3" fill="#1c1917"/>
-          <circle cx="47.5" cy="26" r="1.3" fill="#1c1917"/>
-          <path d="M41.5 29.5c1.5 1.6 3.5 1.6 5 0" stroke="#dc2626" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <!-- Sleeveless light blue MCSPS dress -->
-          <path d="M34 38h20l3 24H31l3-24z" fill="#7dd3fc"/>
-          <rect x="47" y="42" width="5" height="3" rx="1" fill="#ffffff" stroke="#0284c7" stroke-width="0.6"/>
-          <circle cx="44" cy="43" r="0.8" fill="#0284c7"/>
-          <circle cx="44" cy="48" r="0.8" fill="#0284c7"/>
-          <!-- Lucas (Right) -->
-          <circle cx="96" cy="25" r="11" fill="#fde68a"/>
-          <path d="M85 23c1-8 21-8 22 0-4-3-18-3-22 0z" fill="#1c1917"/>
-          <circle cx="92.5" cy="25" r="1.3" fill="#1c1917"/>
-          <circle cx="99.5" cy="25" r="1.3" fill="#1c1917"/>
-          <path d="M93.5 28.5c1.5 1.6 3.5 1.6 5 0" stroke="#dc2626" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <!-- White APSKT shirt + navy tie + navy shorts -->
-          <path d="M85 37h22l2 14H83l2-14z" fill="#ffffff"/>
-          <path d="M95 38h2l1 10-2 2-2-2 1-10z" fill="#1e3a8a"/>
-          <rect x="86" y="51" width="20" height="11" fill="#1e3a8a"/>
-          <!-- Arms holding hands in center -->
-          <path d="M54 41l16 8 15-8" stroke="#fde68a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="70" cy="49" r="3" fill="#fde68a"/>
-        </svg>
-      </div>
-      <div class="hero-titles">
-        <div class="hub-title">🎓 Chung's Learning Hub</div>
-        <div class="hub-sub">Celine (MCSPS) · Lucas (APSKT) 每日進步站</div>
-      </div>
-    </div>
-
-    <nav class="filter-tabs" aria-label="School Filter">
-      <button type="button" class="tab-btn active" data-filter="all">全部</button>
-      <button type="button" class="tab-btn" data-filter="mcsps">Celine · MCSPS</button>
-      <button type="button" class="tab-btn" data-filter="apskt">Lucas · APSKT</button>
-    </nav>
-  </header>
-
-  <!-- 3. Dual School Sections -->
-  <main class="sections-wrap two-col" id="sectionsWrap">
-
-    <!-- MCSPS Section (Celine) -->
-    <section class="school-section mcsps" id="section-mcsps">
-      <div class="section-head">
-        <div class="school-identity">
-          <!-- Official MCSPS Dominican Shield Crest -->
-          <svg class="crest-badge" viewBox="0 0 48 56" aria-label="MCSPS Official School Crest">
-            <path d="M4 4h40v24c0 13-20 24-20 24S4 41 4 28V4z" fill="#1e3a8a" stroke="#dc2626" stroke-width="3"/>
-            <path d="M10 9h28v18c0 9-14 17-14 17S10 36 10 27V9z" fill="#ffffff"/>
-            <path d="M24 9v35M10 25h28" stroke="#111827" stroke-width="5"/>
-            <path d="M24 12v29M13 25h22" stroke="#ffffff" stroke-width="1.6"/>
-            <circle cx="24" cy="25" r="4" fill="#111827"/>
-          </svg>
-          <div class="school-titles">
-            <h2>Celine · MCSPS</h2>
-            <p title="Maryknoll Convent School (Primary Section) · Sola Nobilitas Virtus">Maryknoll Convent School (Primary Section)</p>
-          </div>
-        </div>
-        <div class="section-actions">
-          <button type="button" class="pill-btn" id="pinFilter-mcsps">⭐ 收藏</button>
-          <button type="button" class="pill-btn" id="expandBtn-mcsps">展開 ▾</button>
-        </div>
-      </div>
-      <div class="apps-grid" id="grid-mcsps">
-        <div class="empty-msg">載入 MCSPS 學習程式中…</div>
-      </div>
-    </section>
-
-    <!-- APSKT Section (Lucas) -->
-    <section class="school-section apskt" id="section-apskt">
-      <div class="section-head">
-        <div class="school-identity">
-          <!-- Official APSKT Blue Shield Crest -->
-          <svg class="crest-badge" viewBox="0 0 48 56" aria-label="APSKT Official School Crest">
-            <path d="M4 4h40v24c0 13-20 24-20 24S4 41 4 28V4z" fill="#1d4ed8" stroke="#facc15" stroke-width="2.5"/>
-            <path d="M10 10h28v17c0 9-14 17-14 17S10 36 10 27V10z" fill="#eff6ff"/>
-            <path d="M24 12v20M17 19h14" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M15 32c4-2 7-1 9 1 2-2 5-3 9-1v5c-4-2-7-1-9 1-2-2-5-3-9-1v-5z" fill="#f59e0b"/>
-          </svg>
-          <div class="school-titles">
-            <h2>Lucas · APSKT</h2>
-            <p title="Alliance Primary School, Kowloon Tong · 九龍塘宣道小學">Alliance Primary School, Kowloon Tong</p>
-          </div>
-        </div>
-        <div class="section-actions">
-          <button type="button" class="pill-btn" id="pinFilter-apskt">⭐ 收藏</button>
-          <button type="button" class="pill-btn" id="expandBtn-apskt">展開 ▾</button>
-        </div>
-      </div>
-      <div class="apps-grid" id="grid-apskt">
-        <div class="empty-msg">載入 APSKT 學習程式中…</div>
-      </div>
-    </section>
-
-  </main>
+<body class="flex items-start sm:items-center justify-center sm:py-3">
+  <!-- Main Mobile-First Container -->
+  <div id="app" class="relative w-full max-w-[820px] min-h-[100dvh] sm:min-h-0 sm:max-h-[96dvh] bg-white/95 backdrop-blur-md sm:rounded-[28px] sm:border sm:border-slate-200/90 sm:shadow-xl flex flex-col justify-between overflow-y-auto custom-scroll p-2.5 sm:p-4 gap-2">
+    <!-- Rendered dynamically -->
+  </div>
 
   <script>
-    // 1. Five Mottos (starts with 對自己要有要求)
+    /**
+     * =========================================================================
+     * Chung's Learning Hub (https://icaruschung.github.io/)
+     * - Mobile-first 2-row hero card preventing any text squeeze or tab overlap
+     * - Top rotating 5-motto banner starting with '「對自己要有要求」'
+     * - Celine (MCSPS) & Lucas (APSKT) holding hands illustration + fallback SVG
+     * - Uppercase MCSPS & APSKT sections with school crests & persistent stars
+     * - Live GitHub API discovery for 'icaruschung/mcsps' and 'icaruschung/apskt'
+     * =========================================================================
+     */
+
+    const STAR_STORAGE_KEY = 'chungs_learning_hub_stars_v3';
+    const CACHE_STORAGE_KEY = 'chungs_learning_hub_repo_cache_v3';
+
+    // Exact 5 Mottos starting with '「對自己要有要求」'
     const MOTTOS = [
-      "「對自己要有要求」",
-      "「Work Hard, Play Hard」",
-      "「過程比結果重要」",
-      "「唔識？要試，要問」",
-      "「態度好比結果重要」"
+      '「對自己要有要求」',
+      '「Work Hard, Play Hard」',
+      '「過程比結果重要」',
+      '「唔識？要試，要問」',
+      '「態度好比結果重要」'
     ];
 
-    let mottoIdx = 0;
-    let autoTimer = null;
-
-    const mottoTextEl = document.getElementById("mottoText");
-    const mottoCounterEl = document.getElementById("mottoCounter");
-    const mottoDotsEl = document.getElementById("mottoDots");
-    const autoMottoBtn = document.getElementById("autoMottoBtn");
-
-    function renderMotto() {
-      mottoTextEl.style.opacity = "0.25";
-      setTimeout(() => {
-        mottoTextEl.textContent = MOTTOS[mottoIdx];
-        mottoCounterEl.textContent = `${mottoIdx + 1}/${MOTTOS.length}`;
-        mottoDotsEl.innerHTML = MOTTOS.map((_, i) =>
-          `<span class="motto-dot ${i === mottoIdx ? "active" : ""}"></span>`
-        ).join("");
-        mottoTextEl.style.opacity = "1";
-      }, 90);
-    }
-
-    function nextMotto() {
-      let next = Math.floor(Math.random() * MOTTOS.length);
-      if (next === mottoIdx) next = (mottoIdx + 1) % MOTTOS.length;
-      mottoIdx = next;
-      renderMotto();
-    }
-
-    document.getElementById("mottoBanner").addEventListener("click", nextMotto);
-    document.getElementById("nextMottoBtn").addEventListener("click", nextMotto);
-
-    autoMottoBtn.addEventListener("click", () => {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-        autoMottoBtn.classList.remove("active");
-        autoMottoBtn.textContent = "▶ 自動";
-      } else {
-        autoTimer = setInterval(nextMotto, 5500);
-        autoMottoBtn.classList.add("active");
-        autoMottoBtn.textContent = "⏸ 自動中";
+    const REPOS = [
+      {
+        key: 'mcsps',
+        code: 'MCSPS',
+        owner: 'icaruschung',
+        repo: 'mcsps',
+        student: 'Celine',
+        title: 'Celine · MCSPS',
+        schoolFull: 'Maryknoll Convent School (Primary Section)',
+        theme: 'sky'
+      },
+      {
+        key: 'apskt',
+        code: 'APSKT',
+        owner: 'icaruschung',
+        repo: 'apskt',
+        student: 'Lucas',
+        title: 'Lucas · APSKT',
+        schoolFull: 'Alliance Primary School, Kowloon Tong',
+        theme: 'indigo'
       }
-    });
+    ];
 
-    renderMotto();
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
 
-    // 2. GitHub Subfolder App Discovery & Star Pinning
-    const OWNER = "icaruschung";
-    const PIN_KEY = "chungs_learning_hub_pins_v1";
+    function safeSetJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const cachedRepos = safeGetJSON(CACHE_STORAGE_KEY, { mcsps: [], apskt: [] });
+
     const state = {
-      pins: JSON.parse(localStorage.getItem(PIN_KEY) || "[]"),
-      mcsps: { apps: [], expanded: false, onlyPinned: false },
-      apskt: { apps: [], expanded: false, onlyPinned: false }
+      mottoIndex: 0, // Opens on '「對自己要有要求」'
+      mottoAutoRotate: false,
+      filterTab: 'all', // 'all' | 'mcsps' | 'apskt'
+      stars: new Set(safeGetJSON(STAR_STORAGE_KEY, [])),
+      onlyPinned: {
+        mcsps: false,
+        apskt: false
+      },
+      expanded: {
+        mcsps: false,
+        apskt: false
+      },
+      apps: {
+        mcsps: Array.isArray(cachedRepos.mcsps) ? cachedRepos.mcsps : [],
+        apskt: Array.isArray(cachedRepos.apskt) ? cachedRepos.apskt : []
+      },
+      loading: {
+        mcsps: true,
+        apskt: true
+      },
+      errors: {
+        mcsps: '',
+        apskt: ''
+      }
     };
 
-    function savePins() {
-      localStorage.setItem(PIN_KEY, JSON.stringify(state.pins));
+    let autoRotateTimer = null;
+
+    function saveStars() {
+      safeSetJSON(STAR_STORAGE_KEY, Array.from(state.stars));
     }
 
-    function togglePin(id, e) {
-      e.preventDefault();
-      e.stopPropagation();
-      const idx = state.pins.indexOf(id);
-      if (idx >= 0) state.pins.splice(idx, 1);
-      else state.pins.push(id);
-      savePins();
-      renderSchool("mcsps");
-      renderSchool("apskt");
+    // -------------------------------------------------------------------------
+    // 1. MOTTO CYCLING (Non-repeating random + dot indicators + auto toggle)
+    // -------------------------------------------------------------------------
+    function nextMotto() {
+      if (MOTTOS.length <= 1) return;
+      let nextIdx = state.mottoIndex;
+      while (nextIdx === state.mottoIndex) {
+        nextIdx = Math.floor(Math.random() * MOTTOS.length);
+      }
+      state.mottoIndex = nextIdx;
+      render();
     }
 
-    function formatAppTitle(filename) {
-      return filename
-        .replace(/\.html$/i, "")
-        .replace(/[_-]+/g, " ")
-        .replace(/\bmcsps\b/gi, "MCSPS")
-        .replace(/\bapskt\b/gi, "APSKT")
-        .replace(/\bhk edb\b/gi, "HK EDB")
+    function selectMotto(idx) {
+      if (idx >= 0 && idx < MOTTOS.length) {
+        state.mottoIndex = idx;
+        render();
+      }
+    }
+
+    function toggleAutoRotate() {
+      state.mottoAutoRotate = !state.mottoAutoRotate;
+      clearInterval(autoRotateTimer);
+      autoRotateTimer = null;
+      if (state.mottoAutoRotate) {
+        autoRotateTimer = setInterval(() => {
+          nextMotto();
+        }, 5800);
+      }
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. GITHUB API DISCOVERY (Real .html files in icaruschung/mcsps & apskt)
+    // -------------------------------------------------------------------------
+    function formatAppDisplay(filename, repoKey) {
+      const base = filename.replace(/\.html$/i, '');
+      const verMatch = base.match(/(?:^|[_\-\s])(v\d+(?:\.\d+)?)(?:$|[_\-\s])/i);
+      const version = verMatch ? verMatch[1].toLowerCase() : 'HTML App';
+
+      let clean = base
+        .replace(/[_-]+/g, ' ')
+        .replace(/\bmcsps\b/gi, 'MCSPS')
+        .replace(/\bapskt\b/gi, 'APSKT')
+        .replace(/\bhk\s*edb\b/gi, 'HK EDB')
+        .replace(/\s+/g, ' ')
         .trim();
+
+      if (!clean) clean = base.replace(/[_-]+/g, ' ');
+
+      return {
+        id: `${repoKey}/${filename}`,
+        repoKey,
+        filename,
+        label: clean,
+        version,
+        url: `https://icaruschung.github.io/${repoKey}/${encodeURIComponent(filename)}`
+      };
     }
 
-    function extractVersionBadge(filename) {
-      const m = filename.match(/v(\d+)/i);
-      return m ? `v${m[1]}` : "HTML App";
+    function extractVersionNumber(filename) {
+      const m = filename.match(/(?:^|[_\-\s])v(\d+(?:\.\d+)?)(?:$|[_\-\s.])/i);
+      return m ? parseFloat(m[1]) : -1;
     }
 
-    async function loadRepoApps(repo) {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/contents/`);
-        if (!res.ok) throw new Error("GitHub API error");
-        const items = await res.json();
-        const htmlFiles = (Array.isArray(items) ? items : [])
-          .filter(f => f.type === "file" && /\.html$/i.test(f.name) && f.name.toLowerCase() !== "index.html")
-          .map(f => ({
-            id: `${repo}/${f.name}`,
-            name: formatAppTitle(f.name),
-            version: extractVersionBadge(f.name),
-            url: `https://${OWNER}.github.io/${repo}/${encodeURIComponent(f.name)}`,
-            rawName: f.name
-          }))
-          .sort((a, b) => b.rawName.localeCompare(a.rawName, undefined, { numeric: true }));
+    function sortApps(list) {
+      return [...list].sort((a, b) => {
+        const aStar = state.stars.has(a.id) ? 1 : 0;
+        const bStar = state.stars.has(b.id) ? 1 : 0;
+        if (aStar !== bStar) return bStar - aStar;
 
-        state[repo].apps = htmlFiles;
-      } catch (err) {
-        state[repo].apps = [];
-      }
-      renderSchool(repo);
-    }
+        const aVer = extractVersionNumber(a.filename);
+        const bVer = extractVersionNumber(b.filename);
+        if (aVer !== bVer) return bVer - aVer;
 
-    function renderSchool(repo) {
-      const grid = document.getElementById(`grid-${repo}`);
-      const expandBtn = document.getElementById(`expandBtn-${repo}`);
-      const pinBtn = document.getElementById(`pinFilter-${repo}`);
-      const info = state[repo];
-
-      pinBtn.classList.toggle("active", info.onlyPinned);
-
-      let list = [...info.apps].sort((a, b) => {
-        const aPin = state.pins.includes(a.id) ? 1 : 0;
-        const bPin = state.pins.includes(b.id) ? 1 : 0;
-        return bPin - aPin;
+        return b.filename.localeCompare(a.filename, 'zh-HK', { numeric: true });
       });
-
-      if (info.onlyPinned) {
-        list = list.filter(item => state.pins.includes(item.id));
-      }
-
-      const limit = info.expanded ? list.length : 4;
-      const visible = list.slice(0, limit);
-
-      if (list.length <= 4) {
-        expandBtn.style.display = "none";
-      } else {
-        expandBtn.style.display = "inline-block";
-        expandBtn.textContent = info.expanded ? "收合 ▴" : `全部 (${list.length}) ▾`;
-      }
-
-      if (visible.length === 0) {
-        grid.innerHTML = `<div class="empty-msg">${info.onlyPinned ? "暫未有星標收藏的程式" : `暫未在 ${repo.toUpperCase()} 資料夾找到網頁程式`}</div>`;
-        return;
-      }
-
-      grid.innerHTML = visible.map(app => {
-        const isPinned = state.pins.includes(app.id);
-        return `
-          <a class="app-card" href="${app.url}" target="_blank" rel="noopener">
-            <div class="app-info">
-              <div class="app-name" title="${app.name}">${app.name}</div>
-              <div class="app-meta">${repo.toUpperCase()} · ${app.version}</div>
-            </div>
-            <button type="button" class="star-btn ${isPinned ? "pinned" : ""}"
-              title="${isPinned ? "取消收藏" : "加入收藏"}"
-              onclick="togglePin('${app.id}', event)">★</button>
-          </a>
-        `;
-      }).join("");
     }
 
-    // Filter Tabs & Section Controls
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const f = btn.dataset.filter;
-        const wrap = document.getElementById("sectionsWrap");
-        const mSec = document.getElementById("section-mcsps");
-        const aSec = document.getElementById("section-apskt");
+    async function fetchRepoWebapps(repoCfg) {
+      const { key, owner, repo } = repoCfg;
+      state.loading[key] = true;
+      state.errors[key] = '';
+      render();
 
-        if (f === "all") {
-          wrap.classList.add("two-col");
-          mSec.style.display = "";
-          aSec.style.display = "";
-        } else if (f === "mcsps") {
-          wrap.classList.remove("two-col");
-          mSec.style.display = "";
-          aSec.style.display = "none";
-        } else {
-          wrap.classList.remove("two-col");
-          mSec.style.display = "none";
-          aSec.style.display = "";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+
+        if (!res.ok) {
+          throw new Error(`GitHub API (${res.status})`);
+        }
+
+        const items = await res.json();
+        if (!Array.isArray(items)) {
+          throw new Error('Invalid repository response');
+        }
+
+        const htmlApps = items
+          .filter(item =>
+            item &&
+            item.type === 'file' &&
+            /\.html$/i.test(item.name) &&
+            item.name.toLowerCase() !== 'index.html'
+          )
+          .map(item => formatAppDisplay(item.name, key));
+
+        state.apps[key] = htmlApps;
+        safeSetJSON(CACHE_STORAGE_KEY, state.apps);
+      } catch (err) {
+        if (!state.apps[key] || state.apps[key].length === 0) {
+          state.errors[key] = '未能連線至 GitHub 讀取清單，請稍後再試';
+        }
+      } finally {
+        state.loading[key] = false;
+        render();
+      }
+    }
+
+    function refreshAllRepos() {
+      REPOS.forEach(r => fetchRepoWebapps(r));
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. CELINE & LUCAS HAND-IN-HAND ILLUSTRATION (132px x 74px + SVG FALLBACK)
+    // -------------------------------------------------------------------------
+    function renderDuoIllustration() {
+      return `
+        <div class="relative w-[132px] h-[74px] rounded-xl overflow-hidden shrink-0 border-2 border-white shadow-sm bg-gradient-to-r from-sky-100 via-emerald-50 to-blue-100 select-none">
+          <!-- Crisp Inline Vector Fallback: Celine (MCSPS sleeveless light sky-blue dress) & Lucas (APSKT white shirt + navy tie) holding hands -->
+          <svg viewBox="0 0 280 156" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celine in MCSPS uniform and Lucas in APSKT uniform holding hands happily">
+            <defs>
+              <linearGradient id="skyMintBg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dbeafe" />
+                <stop offset="50%" stop-color="#f0fdf4" />
+                <stop offset="100%" stop-color="#e0f2fe" />
+              </linearGradient>
+              <linearGradient id="mcspsDress" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#93d5f6" />
+                <stop offset="100%" stop-color="#60b8e8" />
+              </linearGradient>
+              <linearGradient id="apsktShorts" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#172554" />
+              </linearGradient>
+            </defs>
+
+            <rect width="280" height="156" fill="url(#skyMintBg)" />
+            <circle cx="140" cy="82" r="72" fill="#ffffff" fill-opacity="0.55" />
+
+            <!-- Sparkles -->
+            <path d="M36 28L38 33L43 35L38 37L36 42L34 37L29 35L34 33Z" fill="#fde047" />
+            <path d="M242 26L244 31L249 33L244 35L242 40L240 35L235 33L240 31Z" fill="#fde047" />
+
+            <!-- Ground Shadows -->
+            <ellipse cx="94" cy="147" rx="22" ry="4.5" fill="#bae6fd" fill-opacity="0.85" />
+            <ellipse cx="186" cy="147" rx="22" ry="4.5" fill="#bfdbfe" fill-opacity="0.85" />
+
+            <!-- CELINE (LEFT — MCSPS) -->
+            <g>
+              <!-- Low Twin Pigtails -->
+              <path d="M68 48C59 53 56 66 61 74C65 71 69 64 71 56Z" fill="#3b2f2f" stroke="#231919" stroke-width="1.6" />
+              <path d="M120 48C129 53 132 66 127 74C123 71 119 64 117 56Z" fill="#3b2f2f" stroke="#231919" stroke-width="1.6" />
+              <!-- Blue Hair Bows -->
+              <path d="M71 25L65 21L67 28L71 27ZM74 25L80 21L78 28L74 27Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2" />
+              <circle cx="72.5" cy="26" r="1.8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1" />
+              <path d="M117 25L111 21L113 28L117 27ZM114 25L123 21L121 28L114 27Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2" />
+              <circle cx="115.5" cy="26" r="1.8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1" />
+              <path d="M67 51L61 48L62 54ZM69 51L74 48L73 54Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.1" />
+              <path d="M121 51L115 48L116 54ZM119 51L126 48L125 54Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.1" />
+
+              <!-- Legs, Socks & Black Mary Janes -->
+              <rect x="83" y="114" width="7.5" height="28" rx="3.5" fill="#fde2c4" stroke="#451a03" stroke-width="1.4" />
+              <rect x="97.5" y="114" width="7.5" height="28" rx="3.5" fill="#fde2c4" stroke="#451a03" stroke-width="1.4" />
+              <rect x="82.8" y="126" width="8" height="16" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.3" />
+              <rect x="97.2" y="126" width="8" height="16" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.3" />
+              <path d="M79 143C79 139.5 83 138.5 87 138.5C90.5 138.5 92 140 92 143.5C92 145.5 89 146.5 85.5 146.5C81.5 146.5 79 145.5 79 143Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+              <path d="M96 143.5C96 140 97.5 138.5 101 138.5C105 138.5 109 139.5 109 143C109 145.5 106.5 146.5 102.5 146.5C99 146.5 96 145.5 96 143.5Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+
+              <!-- Outer Arm & Storybook -->
+              <path d="M76 68C68 78 65 89 71 96" stroke="#fde2c4" stroke-width="7.5" stroke-linecap="round" fill="none" />
+              <path d="M76 68C68 78 65 89 71 96" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" fill="none" />
+              <g transform="rotate(14 68 95)">
+                <rect x="57" y="83" width="19" height="24" rx="2.5" fill="#f9a8d4" stroke="#4c1d95" stroke-width="1.4" />
+                <rect x="60" y="85" width="14" height="20" rx="1.5" fill="#fef9c3" />
+                <circle cx="67" cy="94" r="3.5" fill="#38bdf8" />
+              </g>
+
+              <!-- Sleeveless Sky-Blue MCSPS Dress + Rectangular Badge -->
+              <path d="M78 63H110L118 115H70L78 63Z" fill="url(#mcspsDress)" stroke="#0369a1" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M87 63C90 67.5 98 67.5 101 63" fill="#fde2c4" stroke="#0369a1" stroke-width="1.4" />
+              <line x1="94" y1="67" x2="94" y2="115" stroke="#0284c7" stroke-width="1.3" />
+              <circle cx="94" cy="73" r="1.3" fill="#ffffff" stroke="#0284c7" stroke-width="0.9" />
+              <circle cx="94" cy="83" r="1.3" fill="#ffffff" stroke="#0284c7" stroke-width="0.9" />
+              <circle cx="94" cy="93" r="1.3" fill="#ffffff" stroke="#0284c7" stroke-width="0.9" />
+              <circle cx="94" cy="103" r="1.3" fill="#ffffff" stroke="#0284c7" stroke-width="0.9" />
+              <rect x="99" y="71" width="9" height="4.2" rx="1" fill="#ffffff" stroke="#475569" stroke-width="0.9" />
+              <circle cx="101.2" cy="73.1" r="1" fill="#dc2626" />
+
+              <!-- Head & Hair -->
+              <rect x="90" y="56" width="8" height="8" rx="3" fill="#fde2c4" stroke="#451a03" stroke-width="1.3" />
+              <circle cx="94" cy="39" r="21" fill="#fde2c4" stroke="#451a03" stroke-width="1.6" />
+              <path d="M73 39C73 24 82 17 94 17C106 17 115 24 115 39C112 31 106 28 101 29C97 30 91 30 87 29C82 28 76 31 73 39Z" fill="#3b2f2f" stroke="#231919" stroke-width="1.5" />
+              <circle cx="86.5" cy="40" r="2.5" fill="#1e1b18" />
+              <circle cx="85.8" cy="39.2" r="0.9" fill="#ffffff" />
+              <circle cx="101.5" cy="40" r="2.5" fill="#1e1b18" />
+              <circle cx="100.8" cy="39.2" r="0.9" fill="#ffffff" />
+              <ellipse cx="82" cy="44.5" rx="3.2" ry="1.8" fill="#fda4af" fill-opacity="0.7" />
+              <ellipse cx="106" cy="44.5" rx="3.2" ry="1.8" fill="#fda4af" fill-opacity="0.7" />
+              <path d="M89.5 46.5C91.5 50 96.5 50 98.5 46.5Z" fill="#fb7185" stroke="#881337" stroke-width="1.2" stroke-linejoin="round" />
+            </g>
+
+            <!-- LUCAS (RIGHT — APSKT) -->
+            <g>
+              <rect x="175" y="114" width="8" height="28" rx="3.5" fill="#fde2c4" stroke="#451a03" stroke-width="1.4" />
+              <rect x="190" y="114" width="8" height="28" rx="3.5" fill="#fde2c4" stroke="#451a03" stroke-width="1.4" />
+              <rect x="174.8" y="126" width="8.4" height="16" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.3" />
+              <rect x="189.8" y="126" width="8.4" height="16" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.3" />
+              <path d="M171 143C171 139.5 175 138.5 179.5 138.5C183 138.5 184.5 140 184.5 143.5C184.5 145.5 181.5 146.5 177.5 146.5C173.5 146.5 171 145.5 171 143Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+              <path d="M188.5 143.5C188.5 140 190 138.5 193.5 138.5C198 138.5 202 139.5 202 143C202 145.5 199.5 146.5 195.5 146.5C191.5 146.5 188.5 145.5 188.5 143.5Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+
+              <!-- Outer Arm & Notebook -->
+              <path d="M204 68C212 78 214 89 208 96" stroke="#fde2c4" stroke-width="7.5" stroke-linecap="round" fill="none" />
+              <path d="M204 68C212 78 214 89 208 96" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" fill="none" />
+              <g transform="rotate(-14 211 95)">
+                <rect x="203" y="83" width="19" height="24" rx="2.5" fill="#fde68a" stroke="#78350f" stroke-width="1.4" />
+                <rect x="206" y="85" width="14" height="20" rx="1.5" fill="#bae6fd" />
+              </g>
+
+              <!-- Navy Shorts & White APSKT Shirt + Navy Tie + Crest -->
+              <path d="M172 95H201L203 116H188L186.5 107L185 116H170L172 95Z" fill="url(#apsktShorts)" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M170 63H203L205 96H168L170 63Z" fill="#ffffff" stroke="#334155" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M201 63L212 73L205 79L199 71Z" fill="#ffffff" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M172 63L161 73L168 79L174 71Z" fill="#ffffff" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M184.5 69H188.5L190.5 88L186.5 92.5L182.5 88L184.5 69Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round" />
+              <path d="M192 74H199.5V80C199.5 82.8 195.75 84.5 195.75 84.5C195.75 84.5 192 82.8 192 80V74Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.1" />
+              <path d="M195.75 75.5V82M193.5 78H198" stroke="#facc15" stroke-width="1.2" stroke-linecap="round" />
+
+              <!-- Head & Hair -->
+              <rect x="182.5" y="56" width="8" height="8" rx="3" fill="#fde2c4" stroke="#451a03" stroke-width="1.3" />
+              <circle cx="186.5" cy="38" r="21" fill="#fde2c4" stroke="#451a03" stroke-width="1.6" />
+              <path d="M165.5 36C165.5 21 175 15 187 15C199 15 207.5 21 207.5 36C204 29 199 27 194 28.5C190 26 184 26 179 28.5C174 27 169 29 165.5 36Z" fill="#2b211e" stroke="#1c1412" stroke-width="1.5" />
+              <circle cx="179" cy="39" r="2.5" fill="#1e1b18" />
+              <circle cx="178.3" cy="38.2" r="0.9" fill="#ffffff" />
+              <circle cx="194" cy="39" r="2.5" fill="#1e1b18" />
+              <circle cx="193.3" cy="38.2" r="0.9" fill="#ffffff" />
+              <ellipse cx="174.5" cy="43.5" rx="3.2" ry="1.8" fill="#fda4af" fill-opacity="0.7" />
+              <ellipse cx="198.5" cy="43.5" rx="3.2" ry="1.8" fill="#fda4af" fill-opacity="0.7" />
+              <path d="M181.5 45.5C183.8 49.5 189.2 49.5 191.5 45.5Z" fill="#fb7185" stroke="#881337" stroke-width="1.2" stroke-linejoin="round" />
+            </g>
+
+            <!-- HOLDING HANDS HAPPILY IN CENTER -->
+            <g>
+              <path d="M110 68C121 79 130 88 138 92" stroke="#fde2c4" stroke-width="7.2" stroke-linecap="round" fill="none" />
+              <path d="M110 68C121 79 130 88 138 92" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" fill="none" />
+              <path d="M167 74C157 82 149 89 142 92" stroke="#fde2c4" stroke-width="7.2" stroke-linecap="round" fill="none" />
+              <path d="M167 74C157 82 149 89 142 92" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" fill="none" />
+              <circle cx="140" cy="92.5" r="5" fill="#fde2c4" stroke="#451a03" stroke-width="1.5" />
+            </g>
+          </svg>
+
+          <!-- Local Raster Image Override when uploaded to assets/celine-lucas-banner.jpg -->
+          <img
+            src="assets/celine-lucas-banner.jpg"
+            alt="Celine in MCSPS uniform and Lucas in APSKT uniform holding hands"
+            onload="this.style.opacity='1';"
+            onerror="this.style.display='none';"
+            style="opacity: 0; transition: opacity 0.2s ease;"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. SCHOOL CREST SVGS (MCSPS & APSKT)
+    // -------------------------------------------------------------------------
+    function renderMcspsCrest() {
+      return `
+        <svg class="w-7 h-8 shrink-0" viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" aria-label="MCSPS School Crest">
+          <path d="M4 4H44V28C44 41 24 52 24 52C24 52 4 41 4 28V4Z" fill="#1e3a8a" stroke="#dc2626" stroke-width="3" />
+          <path d="M10 9H38V27C38 36 24 44 24 44C24 44 10 36 10 27V9Z" fill="#ffffff" />
+          <path d="M24 9V44M10 25H38" stroke="#111827" stroke-width="5" />
+          <path d="M24 12V41M13 25H35" stroke="#ffffff" stroke-width="1.6" />
+          <circle cx="24" cy="25" r="4" fill="#111827" />
+        </svg>
+      `;
+    }
+
+    function renderApsktCrest() {
+      return `
+        <svg class="w-7 h-8 shrink-0" viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" aria-label="APSKT School Crest">
+          <path d="M4 4H44V28C44 41 24 52 24 52C24 52 4 41 4 28V4Z" fill="#1d4ed8" stroke="#facc15" stroke-width="2.6" />
+          <path d="M10 10H38V27C38 36 24 44 24 44C24 44 10 36 10 27V10Z" fill="#eff6ff" />
+          <path d="M24 12V32M17 19H31" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M15 32C19 30 22 31 24 33C26 31 29 30 33 32V37C29 35 26 36 24 38C22 36 19 35 15 37V32Z" fill="#f59e0b" />
+        </svg>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. TOP MOTTO BANNER
+    // -------------------------------------------------------------------------
+    function renderMottoBanner() {
+      const current = MOTTOS[state.mottoIndex] || MOTTOS[0];
+      const dotsHTML = MOTTOS.map((_, i) => `
+        <button
+          type="button"
+          data-action="select-motto"
+          data-index="${i}"
+          aria-label="格言 ${i + 1}"
+          class="h-1.5 rounded-full transition-all ${
+            i === state.mottoIndex ? 'w-5 bg-amber-300' : 'w-1.5 bg-white/40 hover:bg-white/75'
+          }"
+        ></button>
+      `).join('');
+
+      return `
+        <section class="relative rounded-2xl bg-gradient-to-r from-blue-900 via-sky-700 to-sky-500 text-white px-3 py-2 shadow-sm overflow-hidden shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[10.5px] font-extrabold">
+              ✨ 每日格言 · ${state.mottoIndex + 1}/${MOTTOS.length}
+            </span>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-action="next-motto"
+                class="px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 border border-white/30 text-white font-bold text-[10.5px]"
+              >
+                <span>↻ 換一句</span>
+              </button>
+              <button
+                type="button"
+                data-action="toggle-auto-motto"
+                class="px-2.5 py-0.5 rounded-full border font-bold text-[10.5px] transition-all ${
+                  state.mottoAutoRotate
+                    ? 'bg-amber-300 text-slate-900 border-amber-300'
+                    : 'bg-white/20 hover:bg-white/30 text-white border-white/30'
+                }"
+              >
+                <span>${state.mottoAutoRotate ? '⏸ 自動中' : '▶ 自動'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            data-action="next-motto"
+            title="點擊切換下一句格言"
+            class="mt-1 text-center cursor-pointer select-none motto-animate"
+          >
+            <div class="text-[16px] sm:text-lg font-black tracking-wide leading-snug text-white">
+              ${current}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5 mt-1">
+            ${dotsHTML}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. CLEAN 2-ROW HERO CARD (Fixes 360px Mobile Overlap & Vertical Wrapping)
+    // -------------------------------------------------------------------------
+    function renderHeroCard() {
+      const tabs = [
+        { id: 'all', label: '全部' },
+        { id: 'mcsps', label: 'Celine · MCSPS' },
+        { id: 'apskt', label: 'Lucas · APSKT' }
+      ];
+
+      const tabsHTML = tabs.map(t => {
+        const active = state.filterTab === t.id;
+        return `
+          <button
+            type="button"
+            data-action="set-filter"
+            data-tab="${t.id}"
+            class="flex-1 py-1.5 px-2 rounded-xl text-[11.5px] font-extrabold text-center truncate transition-all ${
+              active
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'text-slate-700 hover:bg-white/80'
+            }"
+          >
+            <span>${t.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <header class="shrink-0 rounded-2xl bg-gradient-to-br from-sky-50 via-emerald-50/60 to-blue-50 border border-sky-200/80 p-2.5 shadow-2xs flex flex-col gap-2">
+          <!-- Row 1: Strictly 2 Columns Side-by-Side (Illustration Left + Full-Width Title Right) -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderDuoIllustration()}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <h1 class="text-[15px] sm:text-lg font-black text-slate-900 tracking-tight leading-tight truncate">
+                  🎓 Chung's Learning Hub
+                </h1>
+                <button
+                  type="button"
+                  data-action="refresh-repos"
+                  title="重新整理程式清單"
+                  aria-label="重新整理程式清單"
+                  class="w-6 h-6 rounded-lg bg-white/80 hover:bg-white border border-slate-200/80 text-slate-600 flex items-center justify-center text-[11px] shrink-0 active:scale-90"
+                >
+                  <span>🔄</span>
+                </button>
+              </div>
+              <p class="text-[11px] font-bold text-slate-600 leading-snug mt-0.5 break-words">
+                Celine (MCSPS) · Lucas (APSKT) 每日進步站
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2: Full-Width Segmented Filter Bar (Zero Overlap on Any Screen Size) -->
+          <nav aria-label="School Filter" class="w-full grid grid-cols-3 gap-1 bg-white/85 border border-slate-200/90 p-1 rounded-xl">
+            ${tabsHTML}
+          </nav>
+        </header>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DUAL SCHOOL SECTIONS (MCSPS & APSKT)
+    // -------------------------------------------------------------------------
+    function renderRepoSection(repoCfg) {
+      const { key, code, title, schoolFull, theme } = repoCfg;
+      const isSky = theme === 'sky';
+      const isLoading = state.loading[key];
+      const errorMsg = state.errors[key];
+      const onlyPinned = state.onlyPinned[key];
+      const rawApps = state.apps[key] || [];
+
+      let list = sortApps(rawApps);
+      if (onlyPinned) {
+        list = list.filter(a => state.stars.has(a.id));
+      }
+
+      // Show 2 cards by default on mobile (4 on sm+) when viewing 'all' so both sections appear immediately on first load
+      const isDesktop = window.innerWidth >= 640;
+      const defaultCap = state.filterTab === key ? list.length : (isDesktop ? 4 : 2);
+      const isExpanded = state.expanded[key] || state.filterTab === key;
+      const visibleApps = isExpanded ? list : list.slice(0, defaultCap);
+
+      const topBorderClass = isSky ? 'border-t-4 border-t-sky-500' : 'border-t-4 border-t-blue-700';
+      const cardHoverClass = isSky
+        ? 'hover:bg-sky-50/90 hover:border-sky-300'
+        : 'hover:bg-blue-50/90 hover:border-blue-300';
+
+      let bodyHTML = '';
+
+      if (isLoading && list.length === 0) {
+        bodyHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="h-[52px] rounded-xl bg-slate-100 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
+              載入 ${code} 中…
+            </div>
+            <div class="h-[52px] rounded-xl bg-slate-100 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
+              載入 ${code} 中…
+            </div>
+          </div>
+        `;
+      } else if (errorMsg && list.length === 0) {
+        bodyHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center text-xs font-bold text-slate-500">
+            ${errorMsg}
+          </div>
+        `;
+      } else if (list.length === 0) {
+        bodyHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center text-xs font-bold text-slate-500">
+            ${onlyPinned ? `暫未有星標收藏的 ${code} 程式` : `暫未在 ${code} 資料夾找到網頁程式`}
+          </div>
+        `;
+      } else {
+        bodyHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            ${visibleApps.map(app => {
+              const isStarred = state.stars.has(app.id);
+              return `
+                <a
+                  href="${app.url}"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/90 ${cardHoverClass} active:scale-[0.98] transition-all min-w-0"
+                >
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[12px] font-extrabold text-slate-900 truncate" title="${escapeHtml(app.filename)}">
+                      ${escapeHtml(app.label)}
+                    </div>
+                    <div class="text-[10px] font-semibold text-slate-500 truncate mt-0.5">
+                      ${code} · ${escapeHtml(app.version)}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-action="toggle-star"
+                    data-id="${escapeHtml(app.id)}"
+                    title="${isStarred ? '取消收藏' : '加入收藏'}"
+                    aria-label="${isStarred ? '取消收藏' : '加入收藏'}"
+                    class="w-6 h-6 rounded-lg flex items-center justify-center text-[15px] leading-none shrink-0 ${
+                      isStarred ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400'
+                    }"
+                  >
+                    <span>★</span>
+                  </button>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="rounded-2xl bg-white border border-slate-200/90 ${topBorderClass} p-2.5 shadow-2xs space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${isSky ? renderMcspsCrest() : renderApsktCrest()}
+              <div class="min-w-0">
+                <h2 class="text-[14.5px] font-black text-slate-900 leading-tight truncate">
+                  ${title}
+                </h2>
+                <p class="text-[10.5px] font-medium text-slate-500 truncate">
+                  ${schoolFull}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                data-action="toggle-pin-filter"
+                data-repo="${key}"
+                class="px-2 py-1 rounded-lg border text-[11px] font-extrabold transition-all ${
+                  onlyPinned
+                    ? 'bg-amber-100 border-amber-400 text-amber-900'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                }"
+              >
+                <span>⭐ 收藏</span>
+              </button>
+
+              ${list.length > defaultCap && state.filterTab === 'all' ? `
+                <button
+                  type="button"
+                  data-action="toggle-expand"
+                  data-repo="${key}"
+                  class="px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-extrabold"
+                >
+                  <span>${isExpanded ? '收合 ▴' : `全部 (${list.length}) ▾`}</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${bodyHTML}
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. MASTER RENDER & EVENT DELEGATION
+    // -------------------------------------------------------------------------
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      const visibleRepos = state.filterTab === 'all'
+        ? REPOS
+        : REPOS.filter(r => r.key === state.filterTab);
+
+      const gridClass = state.filterTab === 'all'
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-2'
+        : 'grid grid-cols-1 gap-2';
+
+      app.innerHTML = `
+        <div class="space-y-2">
+          ${renderMottoBanner()}
+          ${renderHeroCard()}
+          <main class="${gridClass}">
+            ${visibleRepos.map(r => renderRepoSection(r)).join('')}
+          </main>
+        </div>
+        <footer class="text-center text-[10px] font-semibold text-slate-400 pt-0.5 shrink-0">
+          Chung's Learning Hub · 點擊 ★ 可置頂常用練習
+        </footer>
+      `;
+    }
+
+    function bindEvents() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      app.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+
+        if (action === 'toggle-star') {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          if (!id) return;
+          if (state.stars.has(id)) state.stars.delete(id);
+          else state.stars.add(id);
+          saveStars();
+          render();
+          return;
+        }
+
+        switch (action) {
+          case 'next-motto':
+            nextMotto();
+            break;
+          case 'select-motto':
+            selectMotto(Number(btn.dataset.index));
+            break;
+          case 'toggle-auto-motto':
+            toggleAutoRotate();
+            break;
+          case 'set-filter':
+            state.filterTab = btn.dataset.tab || 'all';
+            render();
+            break;
+          case 'refresh-repos':
+            refreshAllRepos();
+            break;
+          case 'toggle-pin-filter': {
+            const repoKey = btn.dataset.repo;
+            if (repoKey) {
+              state.onlyPinned[repoKey] = !state.onlyPinned[repoKey];
+              render();
+            }
+            break;
+          }
+          case 'toggle-expand': {
+            const repoKey = btn.dataset.repo;
+            if (repoKey) {
+              state.expanded[repoKey] = !state.expanded[repoKey];
+              render();
+            }
+            break;
+          }
         }
       });
-    });
 
-    ["mcsps", "apskt"].forEach(repo => {
-      document.getElementById(`expandBtn-${repo}`).addEventListener("click", () => {
-        state[repo].expanded = !state[repo].expanded;
-        renderSchool(repo);
+      window.addEventListener('resize', () => {
+        render();
       });
-      document.getElementById(`pinFilter-${repo}`).addEventListener("click", () => {
-        state[repo].onlyPinned = !state[repo].onlyPinned;
-        renderSchool(repo);
-      });
-    });
+    }
 
-    loadRepoApps("mcsps");
-    loadRepoApps("apskt");
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      render();
+      refreshAllRepos();
+    });
   </script>
 </body>
 </html>
+```
