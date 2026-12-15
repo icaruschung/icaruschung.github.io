@@ -4,747 +4,684 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Chung's Learning Hub</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
-
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --mcsps-primary: #0284c7;
+      --mcsps-soft: #e0f2fe;
+      --mcsps-border: #bae6fd;
+      --apskt-primary: #1d4ed8;
+      --apskt-soft: #eff6ff;
+      --apskt-border: #bfdbfe;
+      --gold: #f59e0b;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 50%, #f0f9ff 100%);
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #0f172a;
-      overflow-x: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+      padding: 8px 12px 16px;
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    button, a, [data-action] {
-      touch-action: manipulation;
+    /* 1. Top Motto Banner (Compact) */
+    .motto-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 55%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+    .motto-banner:active { transform: scale(0.99); }
+
+    .motto-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      opacity: 0.94;
+      margin-bottom: 3px;
+    }
+
+    .motto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .motto-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .motto-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
       cursor: pointer;
     }
-    button > *, [data-action] > * {
-      pointer-events: none;
+    .motto-btn.active {
+      background: #fbbf24;
+      color: #1e293b;
+      border-color: #fbbf24;
     }
 
-    @keyframes mottoFadeIn {
-      0%   { opacity: 0; transform: translateY(5px) scale(0.985); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .motto-animate {
-      animation: mottoFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-2.5px); }
-    }
-    .animate-float {
-      animation: floatSlow 3.2s ease-in-out infinite;
+    .motto-text {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 1px 0;
+      transition: opacity 0.2s ease;
     }
 
-    .custom-scroll::-webkit-scrollbar {
-      width: 5px;
+    .motto-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 3px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    .motto-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.38);
+      transition: all 0.2s ease;
+    }
+    .motto-dot.active {
+      width: 15px;
+      background: #fde047;
+    }
+
+    /* 2. Compact Hub Hero Card with Celine & Lucas Hand-in-Hand */
+    .hub-hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #eff6ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .duo-frame {
+      width: 112px;
+      height: 64px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #e0f2fe;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .duo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-titles {
+      min-width: 0;
+    }
+    .hub-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .hub-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.25);
+    }
+
+    /* 3. School Sections Grid (Fits on first screen without scrolling) */
+    .sections-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .sections-wrap.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .school-section {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 9px 11px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .school-section.mcsps { border-top: 4px solid var(--mcsps-primary); }
+    .school-section.apskt { border-top: 4px solid var(--apskt-primary); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .school-identity {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .crest-badge {
+      width: 26px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .school-titles h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .school-titles p {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* Compact 2-column app grid inside each section */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .app-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .school-section.mcsps .app-card:hover {
+      background: var(--mcsps-soft);
+      border-color: var(--mcsps-border);
+    }
+    .school-section.apskt .app-card:hover {
+      background: var(--apskt-soft);
+      border-color: var(--apskt-border);
+    }
+    .app-card:active { transform: scale(0.98); }
+
+    .app-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .app-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px;
+      cursor: pointer;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .star-btn.pinned { color: var(--gold); }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 6px;
+      background: #f8fafc;
+      border-radius: 8px;
     }
   </style>
 </head>
-<body class="flex items-start sm:items-center justify-center sm:py-3">
-  <!-- Main Compact Container: fits comfortably on mobile & desktop without initial scrolling -->
-  <div id="app" class="relative w-full max-w-[680px] min-h-[100dvh] sm:min-h-0 sm:max-h-[95dvh] bg-white/85 backdrop-blur-md sm:rounded-[30px] sm:border sm:border-slate-200/90 sm:shadow-xl flex flex-col justify-between overflow-y-auto custom-scroll p-3 sm:p-4 gap-2.5">
-    <!-- Rendered dynamically -->
-  </div>
+<body>
+
+  <!-- 1. Top Rotating Motto Banner -->
+  <section class="motto-banner" id="mottoBanner" title="點擊切換下一句格言">
+    <div class="motto-top-row">
+      <span class="motto-badge">✨ 每日格言 · <span id="mottoCounter">1/5</span></span>
+      <div class="motto-controls" onclick="event.stopPropagation()">
+        <button type="button" class="motto-btn" id="nextMottoBtn">↻ 換一句</button>
+        <button type="button" class="motto-btn" id="autoMottoBtn">▶ 自動</button>
+      </div>
+    </div>
+    <div class="motto-text" id="mottoText">「對自己要有要求」</div>
+    <div class="motto-dots" id="mottoDots"></div>
+  </section>
+
+  <!-- 2. Compact Hero Banner with Celine & Lucas Hand-in-Hand -->
+  <header class="hub-hero">
+    <div class="hero-left">
+      <div class="duo-frame" title="Celine (MCSPS) & Lucas (APSKT)">
+        <img
+          src="assets/celine-lucas-banner.jpg"
+          alt="Celine in MCSPS uniform and Lucas in APSKT uniform holding hands"
+          onerror="this.style.display='none'; document.getElementById('duoFallbackSvg').style.display='block';"
+        />
+        <!-- Fallback SVG: Celine (sleeveless sky-blue MCSPS dress + twin pigtails with blue bows) & Lucas (white APSKT shirt + navy tie) holding hands -->
+        <svg id="duoFallbackSvg" style="display:none;" viewBox="0 0 140 80" width="112" height="64" aria-label="Celine and Lucas holding hands">
+          <rect width="140" height="80" fill="#e0f2fe"/>
+          <!-- Celine (Left) -->
+          <circle cx="30" cy="34" r="5" fill="#292524"/>
+          <circle cx="58" cy="34" r="5" fill="#292524"/>
+          <path d="M27 29l4-2-1 4zM61 29l-4-2 1 4z" fill="#38bdf8"/>
+          <circle cx="44" cy="26" r="11" fill="#fde68a"/>
+          <path d="M33 24c2-8 20-8 22 0-4-3-18-3-22 0z" fill="#292524"/>
+          <circle cx="40.5" cy="26" r="1.3" fill="#1c1917"/>
+          <circle cx="47.5" cy="26" r="1.3" fill="#1c1917"/>
+          <path d="M41.5 29.5c1.5 1.6 3.5 1.6 5 0" stroke="#dc2626" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <!-- Sleeveless light blue MCSPS dress -->
+          <path d="M34 38h20l3 24H31l3-24z" fill="#7dd3fc"/>
+          <rect x="47" y="42" width="5" height="3" rx="1" fill="#ffffff" stroke="#0284c7" stroke-width="0.6"/>
+          <circle cx="44" cy="43" r="0.8" fill="#0284c7"/>
+          <circle cx="44" cy="48" r="0.8" fill="#0284c7"/>
+          <!-- Lucas (Right) -->
+          <circle cx="96" cy="25" r="11" fill="#fde68a"/>
+          <path d="M85 23c1-8 21-8 22 0-4-3-18-3-22 0z" fill="#1c1917"/>
+          <circle cx="92.5" cy="25" r="1.3" fill="#1c1917"/>
+          <circle cx="99.5" cy="25" r="1.3" fill="#1c1917"/>
+          <path d="M93.5 28.5c1.5 1.6 3.5 1.6 5 0" stroke="#dc2626" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <!-- White APSKT shirt + navy tie + navy shorts -->
+          <path d="M85 37h22l2 14H83l2-14z" fill="#ffffff"/>
+          <path d="M95 38h2l1 10-2 2-2-2 1-10z" fill="#1e3a8a"/>
+          <rect x="86" y="51" width="20" height="11" fill="#1e3a8a"/>
+          <!-- Arms holding hands in center -->
+          <path d="M54 41l16 8 15-8" stroke="#fde68a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="70" cy="49" r="3" fill="#fde68a"/>
+        </svg>
+      </div>
+      <div class="hero-titles">
+        <div class="hub-title">🎓 Chung's Learning Hub</div>
+        <div class="hub-sub">Celine (MCSPS) · Lucas (APSKT) 每日進步站</div>
+      </div>
+    </div>
+
+    <nav class="filter-tabs" aria-label="School Filter">
+      <button type="button" class="tab-btn active" data-filter="all">全部</button>
+      <button type="button" class="tab-btn" data-filter="mcsps">Celine · MCSPS</button>
+      <button type="button" class="tab-btn" data-filter="apskt">Lucas · APSKT</button>
+    </nav>
+  </header>
+
+  <!-- 3. Dual School Sections -->
+  <main class="sections-wrap two-col" id="sectionsWrap">
+
+    <!-- MCSPS Section (Celine) -->
+    <section class="school-section mcsps" id="section-mcsps">
+      <div class="section-head">
+        <div class="school-identity">
+          <!-- Official MCSPS Dominican Shield Crest -->
+          <svg class="crest-badge" viewBox="0 0 48 56" aria-label="MCSPS Official School Crest">
+            <path d="M4 4h40v24c0 13-20 24-20 24S4 41 4 28V4z" fill="#1e3a8a" stroke="#dc2626" stroke-width="3"/>
+            <path d="M10 9h28v18c0 9-14 17-14 17S10 36 10 27V9z" fill="#ffffff"/>
+            <path d="M24 9v35M10 25h28" stroke="#111827" stroke-width="5"/>
+            <path d="M24 12v29M13 25h22" stroke="#ffffff" stroke-width="1.6"/>
+            <circle cx="24" cy="25" r="4" fill="#111827"/>
+          </svg>
+          <div class="school-titles">
+            <h2>Celine · MCSPS</h2>
+            <p title="Maryknoll Convent School (Primary Section) · Sola Nobilitas Virtus">Maryknoll Convent School (Primary Section)</p>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="pill-btn" id="pinFilter-mcsps">⭐ 收藏</button>
+          <button type="button" class="pill-btn" id="expandBtn-mcsps">展開 ▾</button>
+        </div>
+      </div>
+      <div class="apps-grid" id="grid-mcsps">
+        <div class="empty-msg">載入 MCSPS 學習程式中…</div>
+      </div>
+    </section>
+
+    <!-- APSKT Section (Lucas) -->
+    <section class="school-section apskt" id="section-apskt">
+      <div class="section-head">
+        <div class="school-identity">
+          <!-- Official APSKT Blue Shield Crest -->
+          <svg class="crest-badge" viewBox="0 0 48 56" aria-label="APSKT Official School Crest">
+            <path d="M4 4h40v24c0 13-20 24-20 24S4 41 4 28V4z" fill="#1d4ed8" stroke="#facc15" stroke-width="2.5"/>
+            <path d="M10 10h28v17c0 9-14 17-14 17S10 36 10 27V10z" fill="#eff6ff"/>
+            <path d="M24 12v20M17 19h14" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M15 32c4-2 7-1 9 1 2-2 5-3 9-1v5c-4-2-7-1-9 1-2-2-5-3-9-1v-5z" fill="#f59e0b"/>
+          </svg>
+          <div class="school-titles">
+            <h2>Lucas · APSKT</h2>
+            <p title="Alliance Primary School, Kowloon Tong · 九龍塘宣道小學">Alliance Primary School, Kowloon Tong</p>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button type="button" class="pill-btn" id="pinFilter-apskt">⭐ 收藏</button>
+          <button type="button" class="pill-btn" id="expandBtn-apskt">展開 ▾</button>
+        </div>
+      </div>
+      <div class="apps-grid" id="grid-apskt">
+        <div class="empty-msg">載入 APSKT 學習程式中…</div>
+      </div>
+    </section>
+
+  </main>
 
   <script>
-    /**
-     * =========================================================================
-     * Chung's Learning Hub (https://icaruschung.github.io/)
-     * - Compact zero-initial-scroll mobile & desktop landing page
-     * - Top rotating 5-motto banner starting with '對自己要有要求'
-     * - Dynamic GitHub API discovery for 'icaruschung/mcsps' (Celine) and
-     *   'icaruschung/apskt' (Lucas) — no placeholder/sample cards, no root links
-     * - Persistent Star ('⭐') pinning + newest-first version sorting
-     * - Default 2-card compact grid per section with '展開全部 ▾' toggle
-     * =========================================================================
-     */
-
-    const STAR_STORAGE_KEY = 'chungs_learning_hub_stars_v1';
-    const CACHE_STORAGE_KEY = 'chungs_learning_hub_repo_cache_v1';
-
-    // Exact 5 Mottos starting with '對自己要有要求'
+    // 1. Five Mottos (starts with 對自己要有要求)
     const MOTTOS = [
-      { text: '對自己要有要求', sub: '高標準、肯堅持，每天進步一點點' },
-      { text: 'Work Hard, Play Hard', sub: '專心溫習全力以赴，盡情玩樂放鬆身心' },
-      { text: '過程比結果重要', sub: '用心投入每一步，收穫就在努力之中' },
-      { text: '唔識?要試,要問', sub: '勇於嘗試、主動發問，問題自然迎刃而解' },
-      { text: '態度好比結果重要', sub: '保持積極認真的學習態度，成就更好的自己' }
+      "「對自己要有要求」",
+      "「Work Hard, Play Hard」",
+      "「過程比結果重要」",
+      "「唔識？要試，要問」",
+      "「態度好比結果重要」"
     ];
 
-    const REPOS = [
-      {
-        key: 'mcsps',
-        owner: 'icaruschung',
-        repo: 'mcsps',
-        student: 'Celine',
-        title: 'Celine — mcsps',
-        theme: 'sky'
-      },
-      {
-        key: 'apskt',
-        owner: 'icaruschung',
-        repo: 'apskt',
-        student: 'Lucas',
-        title: 'Lucas — apskt',
-        theme: 'crimson'
-      }
-    ];
+    let mottoIdx = 0;
+    let autoTimer = null;
 
-    function safeGetJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+    const mottoTextEl = document.getElementById("mottoText");
+    const mottoCounterEl = document.getElementById("mottoCounter");
+    const mottoDotsEl = document.getElementById("mottoDots");
+    const autoMottoBtn = document.getElementById("autoMottoBtn");
+
+    function renderMotto() {
+      mottoTextEl.style.opacity = "0.25";
+      setTimeout(() => {
+        mottoTextEl.textContent = MOTTOS[mottoIdx];
+        mottoCounterEl.textContent = `${mottoIdx + 1}/${MOTTOS.length}`;
+        mottoDotsEl.innerHTML = MOTTOS.map((_, i) =>
+          `<span class="motto-dot ${i === mottoIdx ? "active" : ""}"></span>`
+        ).join("");
+        mottoTextEl.style.opacity = "1";
+      }, 90);
     }
 
-    function safeSetJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {}
+    function nextMotto() {
+      let next = Math.floor(Math.random() * MOTTOS.length);
+      if (next === mottoIdx) next = (mottoIdx + 1) % MOTTOS.length;
+      mottoIdx = next;
+      renderMotto();
     }
 
-    const cachedRepos = safeGetJSON(CACHE_STORAGE_KEY, { mcsps: [], apskt: [] });
+    document.getElementById("mottoBanner").addEventListener("click", nextMotto);
+    document.getElementById("nextMottoBtn").addEventListener("click", nextMotto);
 
+    autoMottoBtn.addEventListener("click", () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoMottoBtn.classList.remove("active");
+        autoMottoBtn.textContent = "▶ 自動";
+      } else {
+        autoTimer = setInterval(nextMotto, 5500);
+        autoMottoBtn.classList.add("active");
+        autoMottoBtn.textContent = "⏸ 自動中";
+      }
+    });
+
+    renderMotto();
+
+    // 2. GitHub Subfolder App Discovery & Star Pinning
+    const OWNER = "icaruschung";
+    const PIN_KEY = "chungs_learning_hub_pins_v1";
     const state = {
-      mottoIndex: 0, // Always starts on '對自己要有要求'
-      mottoAutoRotate: false,
-      filterTab: 'all', // 'all' | 'mcsps' | 'apskt'
-      searchOpen: false,
-      searchQuery: '',
-      stars: new Set(safeGetJSON(STAR_STORAGE_KEY, [])),
-      apps: {
-        mcsps: Array.isArray(cachedRepos.mcsps) ? cachedRepos.mcsps : [],
-        apskt: Array.isArray(cachedRepos.apskt) ? cachedRepos.apskt : []
-      },
-      loading: {
-        mcsps: true,
-        apskt: true
-      },
-      errors: {
-        mcsps: '',
-        apskt: ''
-      },
-      expanded: {
-        mcsps: false,
-        apskt: false
-      }
+      pins: JSON.parse(localStorage.getItem(PIN_KEY) || "[]"),
+      mcsps: { apps: [], expanded: false, onlyPinned: false },
+      apskt: { apps: [], expanded: false, onlyPinned: false }
     };
 
-    let autoRotateTimer = null;
-
-    function saveStars() {
-      safeSetJSON(STAR_STORAGE_KEY, Array.from(state.stars));
+    function savePins() {
+      localStorage.setItem(PIN_KEY, JSON.stringify(state.pins));
     }
 
-    // -------------------------------------------------------------------------
-    // 1. MOTTO CYCLING LOGIC (Non-repeating random + optional auto-rotate)
-    // -------------------------------------------------------------------------
-    function nextMotto() {
-      if (MOTTOS.length <= 1) return;
-      let nextIdx = state.mottoIndex;
-      while (nextIdx === state.mottoIndex) {
-        nextIdx = Math.floor(Math.random() * MOTTOS.length);
-      }
-      state.mottoIndex = nextIdx;
-      render();
+    function togglePin(id, e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = state.pins.indexOf(id);
+      if (idx >= 0) state.pins.splice(idx, 1);
+      else state.pins.push(id);
+      savePins();
+      renderSchool("mcsps");
+      renderSchool("apskt");
     }
 
-    function selectMotto(idx) {
-      if (idx >= 0 && idx < MOTTOS.length) {
-        state.mottoIndex = idx;
-        render();
-      }
-    }
-
-    function toggleAutoRotate() {
-      state.mottoAutoRotate = !state.mottoAutoRotate;
-      clearInterval(autoRotateTimer);
-      autoRotateTimer = null;
-      if (state.mottoAutoRotate) {
-        autoRotateTimer = setInterval(() => {
-          nextMotto();
-        }, 6500);
-      }
-      render();
-    }
-
-    // -------------------------------------------------------------------------
-    // 2. GITHUB API DYNAMIC DISCOVERY (Only real .html webapps, no root links)
-    // -------------------------------------------------------------------------
-    function formatAppDisplay(filename, repoKey) {
-      const base = filename.replace(/\.html$/i, '');
-      // Extract version tag like v23, v21, v3
-      const verMatch = base.match(/(?:^|[_\-\s])(v\d+(?:\.\d+)?)(?:$|[_\-\s])/i);
-      const version = verMatch ? verMatch[1].toLowerCase() : '';
-
-      // Clean readable label from filename
-      let clean = base
-        .replace(/[_-]+/g, ' ')
-        .replace(/\b(mcsps|apskt|hk|edb)\b/gi, '')
-        .replace(/\s+/g, ' ')
+    function formatAppTitle(filename) {
+      return filename
+        .replace(/\.html$/i, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\bmcsps\b/gi, "MCSPS")
+        .replace(/\bapskt\b/gi, "APSKT")
+        .replace(/\bhk edb\b/gi, "HK EDB")
         .trim();
-
-      if (!clean) clean = base.replace(/[_-]+/g, ' ');
-
-      return {
-        id: `${repoKey}/${filename}`,
-        repoKey,
-        filename,
-        label: clean,
-        version,
-        url: `https://icaruschung.github.io/${repoKey}/${encodeURIComponent(filename)}`
-      };
     }
 
-    function extractVersionNumber(filename) {
-      const m = filename.match(/(?:^|[_\-\s])v(\d+(?:\.\d+)?)(?:$|[_\-\s.])/i);
-      return m ? parseFloat(m[1]) : -1;
+    function extractVersionBadge(filename) {
+      const m = filename.match(/v(\d+)/i);
+      return m ? `v${m[1]}` : "HTML App";
     }
 
-    function sortApps(list) {
-      return [...list].sort((a, b) => {
-        const aStar = state.stars.has(a.id) ? 1 : 0;
-        const bStar = state.stars.has(b.id) ? 1 : 0;
-        if (aStar !== bStar) return bStar - aStar;
-
-        const aVer = extractVersionNumber(a.filename);
-        const bVer = extractVersionNumber(b.filename);
-        if (aVer !== bVer) return bVer - aVer;
-
-        return b.filename.localeCompare(a.filename, 'zh-HK');
-      });
-    }
-
-    async function fetchRepoWebapps(repoCfg) {
-      const { key, owner, repo } = repoCfg;
-      state.loading[key] = true;
-      state.errors[key] = '';
-      render();
-
+    async function loadRepoApps(repo) {
       try {
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`, {
-          headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
-
-        if (!res.ok) {
-          throw new Error(`GitHub API (${res.status})`);
-        }
-
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/contents/`);
+        if (!res.ok) throw new Error("GitHub API error");
         const items = await res.json();
-        if (!Array.isArray(items)) {
-          throw new Error('Invalid repository response');
-        }
+        const htmlFiles = (Array.isArray(items) ? items : [])
+          .filter(f => f.type === "file" && /\.html$/i.test(f.name) && f.name.toLowerCase() !== "index.html")
+          .map(f => ({
+            id: `${repo}/${f.name}`,
+            name: formatAppTitle(f.name),
+            version: extractVersionBadge(f.name),
+            url: `https://${OWNER}.github.io/${repo}/${encodeURIComponent(f.name)}`,
+            rawName: f.name
+          }))
+          .sort((a, b) => b.rawName.localeCompare(a.rawName, undefined, { numeric: true }));
 
-        // Only include actual .html files (strictly exclude index.html if present or directories)
-        const htmlApps = items
-          .filter(item =>
-            item &&
-            item.type === 'file' &&
-            /\.html$/i.test(item.name) &&
-            item.name.toLowerCase() !== 'index.html'
-          )
-          .map(item => formatAppDisplay(item.name, key));
-
-        state.apps[key] = htmlApps;
-        safeSetJSON(CACHE_STORAGE_KEY, state.apps);
+        state[repo].apps = htmlFiles;
       } catch (err) {
-        // Keep cached items if rate-limited/offline, otherwise show concise status
-        if (!state.apps[key] || state.apps[key].length === 0) {
-          state.errors[key] = '未能連線至 GitHub 讀取清單，請按右上角重新整理';
-        }
-      } finally {
-        state.loading[key] = false;
-        render();
+        state[repo].apps = [];
       }
+      renderSchool(repo);
     }
 
-    function refreshAllRepos() {
-      REPOS.forEach(r => fetchRepoWebapps(r));
-    }
+    function renderSchool(repo) {
+      const grid = document.getElementById(`grid-${repo}`);
+      const expandBtn = document.getElementById(`expandBtn-${repo}`);
+      const pinBtn = document.getElementById(`pinFilter-${repo}`);
+      const info = state[repo];
 
-    // -------------------------------------------------------------------------
-    // 3. CUSTOM INLINE SVGS (Cinnamoroll for Celine, Spider-Man for Lucas)
-    // -------------------------------------------------------------------------
-    function renderCinnamorollIcon() {
-      return `
-        <svg class="w-10 h-7 shrink-0 animate-float" viewBox="0 0 88 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M26 28C15 26 4 30 3 38C2 44 11 46 21 41C25 38 27 33 28 30" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M62 28C73 26 84 30 85 38C86 44 77 46 67 41C63 38 61 33 60 30" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
-          <ellipse cx="44" cy="31" rx="19" ry="15.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2.6"/>
-          <path d="M56 14L50 18.5L56 22L58 17.5L56 14Z" fill="#38bdf8"/>
-          <path d="M62 15L58 17.5L60.5 22L65 19.5L62 15Z" fill="#38bdf8"/>
-          <circle cx="58.5" cy="18" r="2.2" fill="#0284c7"/>
-          <ellipse cx="37" cy="31" rx="2.3" ry="3.1" fill="#38bdf8"/>
-          <ellipse cx="51" cy="31" rx="2.3" ry="3.1" fill="#38bdf8"/>
-          <ellipse cx="32" cy="35.5" rx="3.3" ry="2" fill="#f472b6" fill-opacity="0.75"/>
-          <ellipse cx="56" cy="35.5" rx="3.3" ry="2" fill="#f472b6" fill-opacity="0.75"/>
-          <path d="M40.5 34.5C41.5 36.2 43 36.2 44 34.5C45 36.2 46.5 36.2 47.5 34.5" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
+      pinBtn.classList.toggle("active", info.onlyPinned);
 
-    function renderSpiderManIcon() {
-      return `
-        <svg class="w-8 h-8 shrink-0 animate-float" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <ellipse cx="32" cy="32" rx="21" ry="25" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
-          <!-- Web Lines -->
-          <path d="M32 7V57M11 32H53M17 15L47 49M47 15L17 49" stroke="#7f1d1d" stroke-width="1.4" stroke-opacity="0.65"/>
-          <ellipse cx="32" cy="32" rx="13" ry="16" stroke="#7f1d1d" stroke-width="1.2" stroke-opacity="0.55"/>
-          <!-- Expressive Spider-Man Eyes -->
-          <path d="M16 28C18 22 26 23 29 30C25 34 18 33 16 28Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M48 28C46 22 38 23 35 30C39 34 46 33 48 28Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-        </svg>
-      `;
-    }
+      let list = [...info.apps].sort((a, b) => {
+        const aPin = state.pins.includes(a.id) ? 1 : 0;
+        const bPin = state.pins.includes(b.id) ? 1 : 0;
+        return bPin - aPin;
+      });
 
-    // -------------------------------------------------------------------------
-    // 4. UI SECTIONS (Top Motto Banner + Compact Header + 2-Col Repo Sections)
-    // -------------------------------------------------------------------------
-    function renderMottoBanner() {
-      const current = MOTTOS[state.mottoIndex] || MOTTOS[0];
-      const dotsHTML = MOTTOS.map((_, i) => `
-        <button
-          type="button"
-          data-action="select-motto"
-          data-index="${i}"
-          aria-label="格言 ${i + 1}"
-          class="h-1.5 rounded-full transition-all ${
-            i === state.mottoIndex ? 'w-5 bg-amber-300' : 'w-1.5 bg-white/40 hover:bg-white/70'
-          }"
-        ></button>
-      `).join('');
+      if (info.onlyPinned) {
+        list = list.filter(item => state.pins.includes(item.id));
+      }
 
-      return `
-        <section class="relative rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white p-3 sm:p-3.5 shadow-md overflow-hidden shrink-0">
-          <!-- Subtle decorative glow -->
-          <div class="absolute -right-6 -top-8 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+      const limit = info.expanded ? list.length : 4;
+      const visible = list.slice(0, limit);
 
-          <div class="relative z-10 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black tracking-wide">
-                ✨ 學習格言 ${state.mottoIndex + 1}/${MOTTOS.length}
-              </span>
-              <div class="flex items-center gap-1 ml-1">
-                ${dotsHTML}
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                data-action="toggle-auto-motto"
-                class="px-2 py-1 rounded-xl text-[10.5px] font-extrabold border transition-all ${
-                  state.mottoAutoRotate
-                    ? 'bg-amber-300 text-slate-900 border-amber-200'
-                    : 'bg-white/15 hover:bg-white/25 text-white border-white/25'
-                }"
-              >
-                <span>${state.mottoAutoRotate ? '⏸ 自動中' : '▶ 自動'}</span>
-              </button>
-              <button
-                type="button"
-                data-action="next-motto"
-                class="px-2.5 py-1 rounded-xl bg-white text-blue-700 hover:bg-blue-50 active:scale-95 font-black text-[11px] shadow-2xs"
-              >
-                <span>↻ 換一句</span>
-              </button>
-            </div>
-          </div>
-
-          <div
-            data-action="next-motto"
-            title="點擊切換下一句格言"
-            class="relative z-10 mt-2 cursor-pointer select-none motto-animate"
-          >
-            <div class="text-lg sm:text-xl font-black tracking-tight leading-snug text-white drop-shadow-2xs">
-              「${current.text}」
-            </div>
-            <div class="text-[11px] font-semibold text-sky-100 mt-0.5 truncate">
-              ${current.sub}
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    function renderHeaderBar() {
-      const tabs = [
-        { id: 'all', label: '全部' },
-        { id: 'mcsps', label: 'Celine · mcsps' },
-        { id: 'apskt', label: 'Lucas · apskt' }
-      ];
-
-      const tabsHTML = tabs.map(t => {
-        const active = state.filterTab === t.id;
-        return `
-          <button
-            type="button"
-            data-action="set-filter"
-            data-tab="${t.id}"
-            class="px-2.5 py-1.5 rounded-xl text-[11px] font-black transition-all ${
-              active
-                ? 'bg-slate-900 text-white shadow-2xs'
-                : 'bg-slate-100 hover:bg-slate-200/80 text-slate-600'
-            }"
-          >
-            <span>${t.label}</span>
-          </button>
-        `;
-      }).join('');
-
-      return `
-        <header class="shrink-0 space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black text-sm flex items-center justify-center shadow-2xs shrink-0">
-                📚
-              </div>
-              <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight truncate">
-                Chung's Learning Hub
-              </h1>
-            </div>
-
-            <div class="flex items-center gap-1 flex-wrap">
-              ${tabsHTML}
-              <button
-                type="button"
-                data-action="toggle-search"
-                aria-label="搜尋練習"
-                class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-black transition-all ${
-                  state.searchOpen || state.searchQuery
-                    ? 'bg-sky-100 border-sky-300 text-sky-700'
-                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-                }"
-              >
-                <span>🔍</span>
-              </button>
-              <button
-                type="button"
-                data-action="refresh-repos"
-                aria-label="重新整理清單"
-                class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 flex items-center justify-center text-xs font-black"
-              >
-                <span>🔄</span>
-              </button>
-            </div>
-          </div>
-
-          ${state.searchOpen ? `
-            <div class="flex items-center gap-2 bg-slate-100/90 px-3 py-1.5 rounded-2xl border border-slate-200">
-              <span class="text-xs text-slate-400">🔍</span>
-              <input
-                id="hub-search-input"
-                type="text"
-                value="${escapeHtml(state.searchQuery)}"
-                placeholder="輸入關鍵字或版本號搜尋 (例如 v23、默書、Math)..."
-                class="w-full bg-transparent text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none"
-              />
-              ${state.searchQuery ? `
-                <button
-                  type="button"
-                  data-action="clear-search"
-                  class="text-[11px] font-black text-slate-500 hover:text-slate-800 px-1.5"
-                >
-                  <span>✕</span>
-                </button>
-              ` : ''}
-            </div>
-          ` : ''}
-        </header>
-      `;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderRepoSection(repoCfg) {
-      const { key, title, theme } = repoCfg;
-      const isSky = theme === 'sky';
-      const isLoading = state.loading[key];
-      const errorMsg = state.errors[key];
-      const rawApps = state.apps[key] || [];
-      const sortedApps = sortApps(rawApps);
-
-      const q = state.searchQuery.trim().toLowerCase();
-      const filteredApps = q
-        ? sortedApps.filter(a =>
-            a.filename.toLowerCase().includes(q) ||
-            a.label.toLowerCase().includes(q) ||
-            a.version.toLowerCase().includes(q)
-          )
-        : sortedApps;
-
-      const isExpanded = state.expanded[key] || Boolean(q) || state.filterTab === key;
-      const visibleApps = isExpanded ? filteredApps : filteredApps.slice(0, 2);
-      const hiddenCount = Math.max(0, filteredApps.length - visibleApps.length);
-
-      const sectionStyle = isSky
-        ? 'bg-[#f0f9ff]/90 border-[#bae6fd]'
-        : 'bg-[#fff1f2]/85 border-[#fecdd3]';
-
-      const badgeStyle = isSky
-        ? 'bg-sky-500 text-white'
-        : 'bg-rose-600 text-white';
-
-      const cardAccent = isSky
-        ? 'border-[#bae6fd] hover:border-sky-400'
-        : 'border-[#fecdd3] hover:border-rose-400';
-
-      const openBtnStyle = isSky
-        ? 'bg-sky-500 hover:bg-sky-600 text-white'
-        : 'bg-rose-600 hover:bg-rose-700 text-white';
-
-      let bodyHTML = '';
-
-      if (isLoading && filteredApps.length === 0) {
-        bodyHTML = `
-          <div class="grid grid-cols-2 gap-2">
-            <div class="h-[68px] rounded-2xl bg-white/70 border border-slate-200/70 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
-              正在讀取清單…
-            </div>
-            <div class="h-[68px] rounded-2xl bg-white/70 border border-slate-200/70 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
-              正在讀取清單…
-            </div>
-          </div>
-        `;
-      } else if (errorMsg && filteredApps.length === 0) {
-        bodyHTML = `
-          <div class="rounded-2xl bg-white/90 border border-slate-200 p-3 text-center text-xs font-bold text-slate-600">
-            ${errorMsg}
-          </div>
-        `;
-      } else if (filteredApps.length === 0) {
-        bodyHTML = `
-          <div class="rounded-2xl bg-white/90 border border-slate-200 p-3 text-center text-xs font-bold text-slate-500">
-            ${q ? `找不到符合「${escapeHtml(state.searchQuery)}」的練習程式` : '此資料夾暫時未有已發佈的網頁程式'}
-          </div>
-        `;
+      if (list.length <= 4) {
+        expandBtn.style.display = "none";
       } else {
-        bodyHTML = `
-          <div class="grid grid-cols-2 gap-2">
-            ${visibleApps.map(app => {
-              const isStarred = state.stars.has(app.id);
-              return `
-                <div class="bg-white rounded-2xl p-2.5 border ${cardAccent} shadow-2xs transition-all flex flex-col justify-between gap-2 min-w-0">
-                  <div class="flex items-start justify-between gap-1.5">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1 flex-wrap">
-                        ${app.version ? `<span class="px-1.5 py-0.5 rounded-md ${badgeStyle} text-[9.5px] font-black leading-none">${escapeHtml(app.version)}</span>` : ''}
-                        <span class="text-[10px] font-bold text-slate-400 truncate">${escapeHtml(app.filename)}</span>
-                      </div>
-                      <div class="text-xs sm:text-[13px] font-black text-slate-900 leading-snug mt-1 line-clamp-1" title="${escapeHtml(app.filename)}">
-                        ${escapeHtml(app.label)}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      data-action="toggle-star"
-                      data-id="${escapeHtml(app.id)}"
-                      aria-label="置頂收藏"
-                      class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs shrink-0 active:scale-90 transition-all ${
-                        isStarred
-                          ? 'bg-amber-50 border-amber-300 text-amber-500'
-                          : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-500'
-                      }"
-                    >
-                      <span>${isStarred ? '⭐' : '☆'}</span>
-                    </button>
-                  </div>
-
-                  <a
-                    href="${app.url}"
-                    class="w-full py-1.5 px-2.5 rounded-xl ${openBtnStyle} font-black text-[11px] text-center shadow-2xs active:scale-[0.98] transition-all block"
-                  >
-                    開始練習 ▶
-                  </a>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
+        expandBtn.style.display = "inline-block";
+        expandBtn.textContent = info.expanded ? "收合 ▴" : `全部 (${list.length}) ▾`;
       }
 
-      return `
-        <section class="rounded-3xl p-3 border ${sectionStyle} space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              ${isSky ? renderCinnamorollIcon() : renderSpiderManIcon()}
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <h2 class="text-sm sm:text-[15px] font-black text-slate-900 truncate">${title}</h2>
-                  <span class="px-2 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 text-[10px] font-black shrink-0">
-                    ${filteredApps.length} 個程式
-                  </span>
-                </div>
-              </div>
+      if (visible.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">${info.onlyPinned ? "暫未有星標收藏的程式" : `暫未在 ${repo.toUpperCase()} 資料夾找到網頁程式`}</div>`;
+        return;
+      }
+
+      grid.innerHTML = visible.map(app => {
+        const isPinned = state.pins.includes(app.id);
+        return `
+          <a class="app-card" href="${app.url}" target="_blank" rel="noopener">
+            <div class="app-info">
+              <div class="app-name" title="${app.name}">${app.name}</div>
+              <div class="app-meta">${repo.toUpperCase()} · ${app.version}</div>
             </div>
-
-            ${filteredApps.length > 2 && state.filterTab === 'all' && !q ? `
-              <button
-                type="button"
-                data-action="toggle-expand"
-                data-repo="${key}"
-                class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-black text-[11px] shrink-0 active:scale-95"
-              >
-                <span>${isExpanded ? '收起 ▴' : `展開全部 (${hiddenCount}+) ▾`}</span>
-              </button>
-            ` : ''}
-          </div>
-
-          ${bodyHTML}
-        </section>
-      `;
+            <button type="button" class="star-btn ${isPinned ? "pinned" : ""}"
+              title="${isPinned ? "取消收藏" : "加入收藏"}"
+              onclick="togglePin('${app.id}', event)">★</button>
+          </a>
+        `;
+      }).join("");
     }
 
-    // -------------------------------------------------------------------------
-    // 5. MASTER RENDER & EVENT DELEGATION
-    // -------------------------------------------------------------------------
-    function render() {
-      const app = document.getElementById('app');
-      if (!app) return;
+    // Filter Tabs & Section Controls
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        const wrap = document.getElementById("sectionsWrap");
+        const mSec = document.getElementById("section-mcsps");
+        const aSec = document.getElementById("section-apskt");
 
-      const activeFocusId = document.activeElement ? document.activeElement.id : '';
-      const selStart = activeFocusId === 'hub-search-input' ? document.activeElement.selectionStart : null;
-
-      const visibleRepos = state.filterTab === 'all'
-        ? REPOS
-        : REPOS.filter(r => r.key === state.filterTab);
-
-      app.innerHTML = `
-        <div class="space-y-2.5">
-          ${renderMottoBanner()}
-          ${renderHeaderBar()}
-          <main class="space-y-2.5">
-            ${visibleRepos.map(r => renderRepoSection(r)).join('')}
-          </main>
-        </div>
-        <footer class="text-center text-[10.5px] font-bold text-slate-400 pt-1 shrink-0">
-          Chung's Learning Hub · 點擊 ⭐ 可將常用練習置頂
-        </footer>
-      `;
-
-      if (activeFocusId === 'hub-search-input') {
-        const input = document.getElementById('hub-search-input');
-        if (input) {
-          input.focus();
-          if (selStart !== null) input.setSelectionRange(selStart, selStart);
-        }
-      }
-    }
-
-    function bindEvents() {
-      const app = document.getElementById('app');
-      if (!app) return;
-
-      app.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-
-        const action = btn.dataset.action;
-
-        switch (action) {
-          case 'next-motto':
-            nextMotto();
-            break;
-
-          case 'select-motto':
-            selectMotto(Number(btn.dataset.index));
-            break;
-
-          case 'toggle-auto-motto':
-            toggleAutoRotate();
-            break;
-
-          case 'set-filter':
-            state.filterTab = btn.dataset.tab || 'all';
-            render();
-            break;
-
-          case 'toggle-search':
-            state.searchOpen = !state.searchOpen;
-            if (!state.searchOpen) state.searchQuery = '';
-            render();
-            if (state.searchOpen) {
-              const input = document.getElementById('hub-search-input');
-              if (input) input.focus();
-            }
-            break;
-
-          case 'clear-search':
-            state.searchQuery = '';
-            render();
-            break;
-
-          case 'refresh-repos':
-            refreshAllRepos();
-            break;
-
-          case 'toggle-star': {
-            const id = btn.dataset.id;
-            if (!id) break;
-            if (state.stars.has(id)) {
-              state.stars.delete(id);
-            } else {
-              state.stars.add(id);
-            }
-            saveStars();
-            render();
-            break;
-          }
-
-          case 'toggle-expand': {
-            const repoKey = btn.dataset.repo;
-            if (repoKey) {
-              state.expanded[repoKey] = !state.expanded[repoKey];
-              render();
-            }
-            break;
-          }
+        if (f === "all") {
+          wrap.classList.add("two-col");
+          mSec.style.display = "";
+          aSec.style.display = "";
+        } else if (f === "mcsps") {
+          wrap.classList.remove("two-col");
+          mSec.style.display = "";
+          aSec.style.display = "none";
+        } else {
+          wrap.classList.remove("two-col");
+          mSec.style.display = "none";
+          aSec.style.display = "";
         }
       });
-
-      app.addEventListener('input', (e) => {
-        if (e.target && e.target.id === 'hub-search-input') {
-          state.searchQuery = e.target.value;
-          render();
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      bindEvents();
-      render();
-      refreshAllRepos();
     });
+
+    ["mcsps", "apskt"].forEach(repo => {
+      document.getElementById(`expandBtn-${repo}`).addEventListener("click", () => {
+        state[repo].expanded = !state[repo].expanded;
+        renderSchool(repo);
+      });
+      document.getElementById(`pinFilter-${repo}`).addEventListener("click", () => {
+        state[repo].onlyPinned = !state[repo].onlyPinned;
+        renderSchool(repo);
+      });
+    });
+
+    loadRepoApps("mcsps");
+    loadRepoApps("apskt");
   </script>
 </body>
 </html>
