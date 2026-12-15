@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
@@ -621,7 +622,7 @@
 
       if (isLoading && list.length === 0) {
         bodyHTML = `
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-1 gap-1.5">
             <div class="h-[52px] rounded-xl bg-slate-100 animate-pulse flex items-center justify-center text-[11px] font-bold text-slate-400">
               載入 ${code} 中…
             </div>
@@ -644,7 +645,7 @@
         `;
       } else {
         bodyHTML = `
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-1 gap-1.5">
             ${visibleApps.map(app => {
               const isStarred = state.stars.has(app.id);
               return `
@@ -652,13 +653,13 @@
                   href="${app.url}"
                   target="_blank"
                   rel="noopener"
-                  class="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/90 ${cardHoverClass} active:scale-[0.98] transition-all min-w-0"
+                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/90 ${cardHoverClass} active:scale-[0.98] transition-all min-w-0"
                 >
                   <div class="min-w-0 flex-1">
-                    <div class="text-[12px] font-extrabold text-slate-900 truncate" title="${escapeHtml(app.filename)}">
+                    <div class="text-[12.5px] font-extrabold text-slate-900 break-words leading-snug" title="${escapeHtml(app.filename)}">
                       ${escapeHtml(app.label)}
                     </div>
-                    <div class="text-[10px] font-semibold text-slate-500 truncate mt-0.5">
+                    <div class="text-[10.5px] font-semibold text-slate-500 mt-0.5">
                       ${code} · ${escapeHtml(app.version)}
                     </div>
                   </div>
@@ -668,7 +669,7 @@
                     data-id="${escapeHtml(app.id)}"
                     title="${isStarred ? '取消收藏' : '加入收藏'}"
                     aria-label="${isStarred ? '取消收藏' : '加入收藏'}"
-                    class="w-6 h-6 rounded-lg flex items-center justify-center text-[15px] leading-none shrink-0 ${
+                    class="w-7 h-7 rounded-lg flex items-center justify-center text-[16px] leading-none shrink-0 ${
                       isStarred ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400'
                     }"
                   >
